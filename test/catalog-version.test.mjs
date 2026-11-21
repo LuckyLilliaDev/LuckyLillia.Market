@@ -194,9 +194,9 @@ test('首次合并发布升级目录包版本并标记 schemaVersion 2', async t
   t.mock.method(console, 'log', () => {});
   const root = await directory(t);
   await writeCatalog(root, [plugin]);
-  await writeFile(join(root, 'package.json'), JSON.stringify({ name: '@luckylillia/market', version: '0.1.0' }));
+  await writeFile(join(root, 'package.json'), JSON.stringify({ name: '@luckylillia-dev/market', version: '0.1.0' }));
   const plan = await prepareRelease({ root, fetchImpl: async url => {
-    assert.equal(url, 'https://registry.npmjs.org/%40luckylillia%2Fmarket/latest');
+    assert.equal(url, 'https://registry.npmjs.org/%40luckylillia-dev%2Fmarket/latest');
     return Response.json({ version: '0.1.0' });
   } });
   const pkg = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'));

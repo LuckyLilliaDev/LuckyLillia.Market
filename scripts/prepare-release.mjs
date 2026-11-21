@@ -28,7 +28,7 @@ export function releasePlan(pkg, catalog, latest) {
 export async function prepareRelease({ root = process.cwd(), fetchImpl = globalThis.fetch } = {}) {
   const pkgPath = `${root}/package.json`;
   const pkg = JSON.parse(await readFile(pkgPath, 'utf8'));
-  if (pkg.name !== '@luckylillia/market') throw new Error('市场目录包名不匹配');
+  if (pkg.name !== '@luckylillia-dev/market') throw new Error('市场目录包名不匹配');
   const catalog = await readCatalog(root);
   let latest;
   try { latest = await fetchJson(`https://registry.npmjs.org/${encodeURIComponent(pkg.name)}/latest`, { fetchImpl }); }

@@ -4,6 +4,7 @@ import { metadataToPlugin } from '../scripts/catalog.mjs';
 import { GitHub, stableKey } from '../scripts/github.mjs';
 import { scanEvent } from '../scripts/scan-versions.mjs';
 
+// The deployed Issue #5 and the catalog still name the published package
 const name = 'lucky-lillia-plugin-blipreview';
 const bot = { login: 'github-actions[bot]', type: 'Bot' };
 const user = { login: 'author', type: 'User' };
