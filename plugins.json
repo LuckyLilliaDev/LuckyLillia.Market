@@ -11,6 +11,21 @@
     "repository": "https://github.com/Cindifind/birdge-java"
   },
   {
+    "name": "@luckylillia-dev/plugin-aiimgdetector",
+    "version": "1.0.4",
+    "category": "chat",
+    "title": "AI 图片检测",
+    "description": "对着图片回复「ai吗」（或者「ai吗」后面直接带图），通过 OpenAI 水印检测、可选的 SynthID 检测和看图模型判断是否由 AI 生成。",
+    "author": {
+      "name": "linyuchen"
+    },
+    "repository": "https://github.com/linyuchen/lucky-lillia-plugin-aiimgdetector",
+    "icon": "assets/icon.svg",
+    "screenshots": [
+      "assets/demo.png"
+    ]
+  },
+  {
     "name": "@luckylillia-dev/plugin-aiprovider",
     "version": "1.0.2",
     "category": "service",
@@ -35,5 +50,132 @@
     "screenshots": [
       "assets/demo.png"
     ]
+  },
+  {
+    "name": "@luckylillia-dev/plugin-ffmpeg",
+    "version": "1.1.3",
+    "category": "service",
+    "title": "FFmpeg 媒体服务",
+    "description": "按需安装的媒体服务，提供 SILK 编解码、音频转码、视频信息和缩略图，无需系统安装 FFmpeg。",
+    "author": {
+      "name": "LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-ffmpeg"
+  },
+  {
+    "name": "@luckylillia-dev/plugin-milky",
+    "version": "1.0.0",
+    "category": "adapter",
+    "title": "Milky",
+    "description": "通过 NTQQ 提供 Milky HTTP API、WebSocket、SSE 和 Webhook。需要安装并启用 NTQQ 协议插件。",
+    "author": {
+      "name": "LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-milky"
+  },
+  {
+    "name": "@luckylillia-dev/plugin-nt-protocol",
+    "version": "1.0.3",
+    "category": "protocol",
+    "title": "NTQQ 协议",
+    "description": "扫码、快速登录或桥接官方 QQ 客户端，为 OneBot、Milky、Satori 和 WebQQ 提供 NTQQ 账号服务",
+    "author": {
+      "name": "LuckyLillia",
+      "url": "https://github.com/LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-ntqq-protocol"
+  },
+  {
+    "name": "@luckylillia-dev/plugin-ntqq-offline-email",
+    "version": "1.0.1",
+    "category": "tool",
+    "title": "NTQQ掉线邮件通知",
+    "description": "监控 NTQQ 账号掉线、会话失效和持续断网，通过 SMTP 发邮件提醒。支持登录前测试邮件。",
+    "author": {
+      "name": "LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-ntqq-offline-email"
+  },
+  {
+    "name": "@luckylillia-dev/plugin-onebot11",
+    "version": "1.0.3",
+    "category": "adapter",
+    "title": "OneBot 11",
+    "description": "通过 NTQQ 提供 OneBot 11 HTTP、正向和反向 WebSocket、HTTP POST 上报。",
+    "author": {
+      "name": "LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-onebot11"
+  },
+  {
+    "name": "@luckylillia-dev/plugin-repeat-mute",
+    "version": "1.2.1",
+    "category": "chat",
+    "title": "复读禁言",
+    "description": "检测 QQ 群里的文字、图片和表情复读，随机禁言部分跟读成员。官 Bot 需要接收所有群消息及群管理权限。",
+    "author": {
+      "name": "LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-repeat-mute"
+  },
+  {
+    "name": "@luckylillia-dev/plugin-telegram-protocol",
+    "version": "0.1.0",
+    "category": "protocol",
+    "title": "Telegram",
+    "description": "用 Bot Token 接入 Telegram 机器人，插件和 Satori 客户端可以在 Telegram 的私聊、群组、话题和频道里收发消息",
+    "author": {
+      "name": "LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-telegram-protocol",
+    "icon": "assets/icon.svg"
+  },
+  {
+    "name": "@luckylillia-dev/plugin-theme-liuguang",
+    "version": "1.0.5",
+    "category": "theme",
+    "title": "琉光主题",
+    "description": "流动极光、折射玻璃、鼠标悬停倾斜、水面与卡片倒影。亮暗模式统一使用深色外观。",
+    "author": {
+      "name": "LuckyLilliaDev",
+      "url": "https://github.com/LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-theme-liuguang",
+    "icon": "assets/icon.svg",
+    "screenshots": [
+      {
+        "src": "assets/preview-dark.png",
+        "caption": "暗色：流动光带、折射玻璃与水面倒影"
+      },
+      {
+        "src": "assets/preview-light.png",
+        "caption": "页面设置：主题选择与四个外观开关集中在同一处"
+      }
+    ]
+  },
+  {
+    "name": "@luckylillia-dev/plugin-theme-paper",
+    "version": "1.0.1",
+    "category": "theme",
+    "title": "素纸主题",
+    "description": "米白与炭黑的纯色背景、直角卡片。通过 WebUI 页面设置选择主题与亮暗模式。",
+    "author": {
+      "name": "LuckyLilliaDev",
+      "url": "https://github.com/LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-theme-paper",
+    "icon": "assets/icon.svg"
+  },
+  {
+    "name": "@luckylillia-dev/plugin-webqq",
+    "version": "1.0.1",
+    "category": "tool",
+    "title": "WebQQ",
+    "description": "在 WebUI 里像 QQ 客户端一样收发消息，查看好友、群聊、通知和群文件。",
+    "author": {
+      "name": "LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-webqq",
+    "icon": "assets/icon.svg"
   }
 ]
