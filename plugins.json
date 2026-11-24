@@ -120,7 +120,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-telegram-protocol",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "category": "protocol",
     "title": "Telegram",
     "description": "用 Bot Token 接入 Telegram 机器人，插件和 Satori 客户端可以在 Telegram 的私聊、群组、话题和频道里收发消息",
