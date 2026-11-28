@@ -64,7 +64,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-milky",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "adapter",
     "title": "Milky",
     "description": "通过 NTQQ 提供 Milky HTTP API、WebSocket、SSE 和 Webhook。需要安装并启用 NTQQ 协议插件。",
@@ -98,7 +98,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-onebot11",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "category": "adapter",
     "title": "OneBot 11",
     "description": "通过 NTQQ 提供 OneBot 11 HTTP、正向和反向 WebSocket、HTTP POST 上报。",
