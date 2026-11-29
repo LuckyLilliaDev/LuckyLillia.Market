@@ -12,7 +12,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-aiimgdetector",
-    "version": "1.0.4",
+    "version": "1.0.5",
     "category": "chat",
     "title": "AI 图片检测",
     "description": "对着图片回复「ai吗」（或者「ai吗」后面直接带图），通过 OpenAI 水印检测、可选的 SynthID 检测和看图模型判断是否由 AI 生成。",
@@ -75,7 +75,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-nt-protocol",
-      "version": "1.0.6",
+    "version": "1.0.6",
     "category": "protocol",
     "title": "NTQQ 协议",
     "description": "扫码、快速登录或桥接官方 QQ 客户端，为 OneBot、Milky、Satori 和 WebQQ 提供 NTQQ 账号服务",
@@ -83,12 +83,12 @@
       "name": "LuckyLillia",
       "url": "https://github.com/LuckyLilliaDev"
     },
-      "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-ntqq-protocol",
-      "github": {
-        "tag": "v1.0.6",
-        "asset": "luckylillia-dev-plugin-nt-protocol-1.0.6.tgz",
-        "integrity": "sha512-9r5vfy+FQnWzVZpWdpsydvJM4DHvUakupULC0Z27NM8kVHU+skyhKykizgvUsGinLPqnvPxmnT2fU11mzf6GFQ=="
-      }
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-ntqq-protocol",
+    "github": {
+      "tag": "v1.0.6",
+      "asset": "luckylillia-dev-plugin-nt-protocol-1.0.6.tgz",
+      "integrity": "sha512-9r5vfy+FQnWzVZpWdpsydvJM4DHvUakupULC0Z27NM8kVHU+skyhKykizgvUsGinLPqnvPxmnT2fU11mzf6GFQ=="
+    }
   },
   {
     "name": "@luckylillia-dev/plugin-ntqq-offline-email",
