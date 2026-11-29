@@ -26,6 +26,8 @@ export async function scanCatalog(catalog, { resolve = resolvePlugin, review = r
   const updates = [];
   const reports = [];
   for (const plugin of catalog.plugins) {
+    // Maintainer-pinned GitHub releases are updated manually, never replaced by npm latest.
+    if (plugin.github) continue;
     let version;
     try {
       const resolved = await resolve(plugin.name);

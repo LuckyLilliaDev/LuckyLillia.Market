@@ -46,6 +46,15 @@ export function isVersion(value) {
   return typeof value === 'string' && value === value.trim() && value.length <= 256 && VERSION_PATTERN.test(value);
 }
 
+/** Maintainer-only fallback metadata; the registration flow continues resolving npm packages. */
+export function isGitHubSource(source) {
+  const segment = value => typeof value === 'string' && value.length > 0 && value.length <= 256
+    && value === value.trim() && !/[\\/\u0000-\u001f\u007f]/.test(value) && value !== '.' && value !== '..';
+  return object(source) && keysOnly(source, ['tag', 'asset', 'integrity'])
+    && segment(source.tag) && segment(source.asset) && /\.(tgz|tar\.gz)$/.test(source.asset)
+    && typeof source.integrity === 'string' && /^sha512-[A-Za-z0-9+/]{86}==$/.test(source.integrity);
+}
+
 /** Public image URLs only; do not let URL parsing repair whitespace or backslashes. */
 export function isImageUrl(value) {
   if (typeof value !== 'string' || value.length > 2048 || !/^https?:\/\/[^/?#@]+(?:[/?#]|$)/i.test(value) || /[\s\\\u0000-\u001f\u007f]/.test(value)) return false;
@@ -181,7 +190,8 @@ export function validateCatalog(plugins) {
   if (!Array.isArray(plugins)) fail('plugins.json 必须是插件数组。', 'INVALID_CATALOG');
   const names = new Set();
   for (const plugin of plugins) {
-    if (!object(plugin) || !keysOnly(plugin, ['name', 'version', 'category', 'title', 'description', 'author', 'repository', 'icon', 'screenshots'])) fail('插件条目包含无效字段。', 'INVALID_CATALOG');
+    if (!object(plugin) || !keysOnly(plugin, ['name', 'version', 'category', 'title', 'description', 'author', 'repository', 'icon', 'screenshots', 'github'])) fail('插件条目包含无效字段。', 'INVALID_CATALOG');
+    if (Object.hasOwn(plugin, 'github') && !isGitHubSource(plugin.github)) fail('GitHub 来源必须包含有效的 tag、安装包文件名和 SHA-512 integrity。', 'INVALID_GITHUB_SOURCE');
     if (!isPackageName(plugin.name)) fail('插件条目包含无效 npm 包名。', 'INVALID_PACKAGE_NAME');
     if (names.has(plugin.name)) fail(`插件重复登记：${plugin.name}。`, 'DUPLICATE_PACKAGE');
     names.add(plugin.name);

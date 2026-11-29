@@ -54,6 +54,17 @@
       "repository"
     ],
     "properties": {
+      "github": {
+        "description": "Optional maintainer-configured GitHub Release fallback. Not part of npm registration.",
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tag", "asset", "integrity"],
+        "properties": {
+          "tag": { "type": "string", "minLength": 1, "maxLength": 256, "pattern": "^(?!\\s)(?!\\.{1,2}$)(?!.*\\s$)[^/\\\\\\u0000-\\u001f\\u007f]+$(?![\\s\\S])" },
+          "asset": { "type": "string", "minLength": 1, "maxLength": 256, "pattern": "^(?!\\s)[^/\\\\\\u0000-\\u001f\\u007f]+\\.(?:tgz|tar\\.gz)$(?![\\s\\S])" },
+          "integrity": { "type": "string", "pattern": "^sha512-[A-Za-z0-9+/]{86}==$(?![\\s\\S])" }
+        }
+      },
       "name": {
         "type": "string",
         "maxLength": 214,

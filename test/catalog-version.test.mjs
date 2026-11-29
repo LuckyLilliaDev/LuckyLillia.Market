@@ -21,6 +21,20 @@ const metadata = (version = plugin.version) => ({
 });
 const approved = { approved: true, status: 'approved', summary: '审查通过' };
 
+test('维护者可手动声明 GitHub 备用来源，扫描不会用 npm latest 覆盖它', async () => {
+  const github = { tag: 'v1.2.3', asset: 'plugin.tgz', integrity: `sha512-${Buffer.alloc(64).toString('base64')}` };
+  const entry = { ...plugin, github };
+  validateCatalog([entry]);
+  for (const bad of [{ ...github, tag: '../main' }, { ...github, asset: '../plugin.tgz' }, { ...github, integrity: 'invalid' }]) {
+    assert.throws(() => validateCatalog([{ ...entry, github: bad }]), { code: 'INVALID_GITHUB_SOURCE' });
+  }
+  let calls = 0;
+  const result = await scanCatalog({ plugins: [entry] }, { resolve: async () => { calls++; throw new Error('must not query npm'); } });
+  assert.equal(calls, 0);
+  assert.deepEqual(result, { updates: [], reports: [] });
+  assert.deepEqual(metadataToPlugin(metadata()), plugin);
+});
+
 async function directory(t) {
   const parent = resolve(tmpdir());
   const root = await mkdtemp(join(parent, 'luckylillia-market-test-'));
