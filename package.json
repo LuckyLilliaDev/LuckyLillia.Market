@@ -1,6 +1,6 @@
 {
   "name": "@luckylillia-dev/market",
-  "version": "0.1.5",
+  "version": "0.1.12",
   "description": "LuckyLillia 插件市场目录",
   "type": "module",
   "license": "UNLICENSED",
@@ -8,13 +8,22 @@
     "type": "git",
     "url": "git+https://github.com/LuckyLilliaDev/LuckyLillia.Market.git"
   },
-  "engines": { "node": ">=24" },
-  "files": ["plugins.json", "schemas/", "README.md"],
+  "engines": {
+    "node": ">=24"
+  },
+  "files": [
+    "plugins.json",
+    "schemas/",
+    "README.md"
+  ],
   "exports": {
     "./plugins.json": "./plugins.json",
     "./package.json": "./package.json"
   },
-  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
   "scripts": {
     "test": "node --test",
     "validate": "node scripts/validate.mjs",
@@ -23,5 +32,9 @@
     "scan:versions": "node scripts/scan-versions.mjs",
     "prepare:release": "node scripts/prepare-release.mjs",
     "prepublishOnly": "npm run validate"
+  },
+  "market": {
+    "schemaVersion": 2,
+    "catalogHash": "41fcd57333260858965ab46b36d27acb8e3ca1bde62ab0aa089ac5b342e95b3d"
   }
 }
