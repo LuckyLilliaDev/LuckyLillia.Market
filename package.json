@@ -1,6 +1,6 @@
 {
   "name": "@luckylillia-dev/market",
-  "version": "0.1.14",
+  "version": "0.1.16",
   "description": "LuckyLillia 插件市场目录",
   "type": "module",
   "license": "UNLICENSED",
@@ -35,6 +35,6 @@
   },
   "market": {
     "schemaVersion": 2,
-    "catalogHash": "38d05c8a259091243a83d63a49e3481a2cd93dbfb70887c5087203c3407c3842"
+    "catalogHash": "6d8d23f705b310ac22317fe505bbf6a5e7f4e79f1a49c45eb340f5b47a34efcf"
   }
 }
