@@ -124,6 +124,17 @@
     "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-repeat-mute"
   },
   {
+    "name": "@luckylillia-dev/plugin-satori-onebot11",
+    "version": "1.0.0",
+    "category": "adapter",
+    "title": "Satori OneBot 11 扩展",
+    "description": "在 Satori 上提供旧版的 /v1/internal/onebot11/<action> 接口，动作由 OneBot 11 插件执行，不需要开启它的 HTTP 或 WebSocket 连接。",
+    "author": {
+      "name": "LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-satori-onebot11"
+  },
+  {
     "name": "@luckylillia-dev/plugin-telegram-protocol",
     "version": "0.1.1",
     "category": "protocol",
