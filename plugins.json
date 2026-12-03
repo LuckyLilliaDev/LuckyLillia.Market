@@ -92,7 +92,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-ntqq-offline-email",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "category": "tool",
     "title": "NTQQ掉线邮件通知",
     "description": "监控 NTQQ 账号掉线、会话失效和持续断网，通过 SMTP 发邮件提醒。支持登录前测试邮件。",
