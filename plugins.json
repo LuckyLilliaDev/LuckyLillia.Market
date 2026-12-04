@@ -193,5 +193,16 @@
     },
     "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-webqq",
     "icon": "assets/icon.svg"
+  },
+  {
+    "name": "llbot-plugin-subx",
+    "version": "0.1.1",
+    "category": "chat",
+    "title": "SubX 解析与订阅",
+    "description": "B站、抖音与小红书卡片预览，扫码登录与定时订阅推送",
+    "author": {
+      "name": "UnsplashZ"
+    },
+    "repository": "https://github.com/UnsplashZ/llbot-plugin-subx"
   }
 ]
