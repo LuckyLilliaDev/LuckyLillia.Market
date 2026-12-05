@@ -53,7 +53,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-ffmpeg",
-    "version": "1.1.3",
+    "version": "1.1.4",
     "category": "service",
     "title": "FFmpeg 媒体服务",
     "description": "按需安装的媒体服务，提供 SILK 编解码、音频转码、视频信息和缩略图，无需系统安装 FFmpeg。",
