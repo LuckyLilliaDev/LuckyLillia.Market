@@ -2,10 +2,10 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { posix } from 'node:path';
 
-const MAX_DOWNLOAD_BYTES = 16 * 1024 * 1024;
-const MAX_ARCHIVE_BYTES = 64 * 1024 * 1024;
-const MAX_FILE_BYTES = 8 * 1024 * 1024;
-const MAX_FILES = 3000;
+export const MAX_DOWNLOAD_BYTES = 50 * 1024 * 1024;
+export const MAX_ARCHIVE_BYTES = 128 * 1024 * 1024;
+export const MAX_FILE_BYTES = 8 * 1024 * 1024;
+export const MAX_FILES = 3000;
 const DEFAULT_INPUT_BYTES = 512 * 1024;
 const MAX_INPUT_BYTES = 8 * 1024 * 1024;
 const DEFAULT_OUTPUT_TOKENS = 32768;
@@ -49,11 +49,40 @@ function configFrom(env) {
   return { endpoint: `${base.href.replace(/\/$/, '')}/chat/completions`, model: env.MARKET_AI_MODEL.trim(), key: env.MARKET_AI_API_KEY, maxInput, maxOutput, retryMaxOutput };
 }
 
+function formatBytes(bytes) {
+  if (bytes >= 1024 * 1024) {
+    const mib = bytes / (1024 * 1024);
+    return Number.isInteger(mib) ? `${mib} MiB` : `${mib.toFixed(2)} MiB`;
+  }
+  if (bytes >= 1024) {
+    const kib = bytes / 1024;
+    return Number.isInteger(kib) ? `${kib} KiB` : `${kib.toFixed(1)} KiB`;
+  }
+  return `${bytes} 字节`;
+}
+
+function formatLimitDetail(actual, maximum) {
+  const limitText = formatBytes(maximum);
+  if (!Number.isSafeInteger(actual) || actual < 0) return `上限 ${limitText}`;
+  const actualText = formatBytes(actual);
+  if (Number.parseFloat(actualText) <= Number.parseFloat(limitText) && actualText.slice(-3) === limitText.slice(-3)) {
+    return `当前 ${actual} 字节，上限 ${limitText}（${maximum} 字节）`;
+  }
+  return `当前 ${actualText}，上限 ${limitText}`;
+}
+
 async function boundedBody(response, maximum, description) {
   const declared = response.headers.get('content-length');
-  if (declared !== null && (!/^\d+$/.test(declared) || Number(declared) > maximum)) {
-    await response.body?.cancel();
-    blocked(`${description}超过大小限制。`);
+  if (declared !== null) {
+    if (!/^\d+$/.test(declared)) {
+      await response.body?.cancel();
+      blocked(`${description}超过大小限制（上限 ${formatBytes(maximum)}）。`);
+    }
+    const declaredBytes = Number(declared);
+    if (declaredBytes > maximum) {
+      await response.body?.cancel();
+      blocked(`${description}超过大小限制（${formatLimitDetail(declaredBytes, maximum)}）。`);
+    }
   }
   if (!response.body) failed(`${description}没有响应正文。`);
   const reader = response.body.getReader();
@@ -66,7 +95,7 @@ async function boundedBody(response, maximum, description) {
       length += value.byteLength;
       if (length > maximum) {
         await reader.cancel();
-        blocked(`${description}超过大小限制。`);
+        blocked(`${description}超过大小限制（上限 ${formatBytes(maximum)}）。`);
       }
       parts.push(Buffer.from(value));
     }
@@ -185,7 +214,7 @@ function parseTar(bytes) {
       }
       pending = null;
     }
-    if (!Number.isSafeInteger(size) || size > MAX_FILE_BYTES) blocked('发布包的单个文件超过检查大小限制。');
+    if (!Number.isSafeInteger(size) || size > MAX_FILE_BYTES) blocked(`发布包的单个文件超过检查大小限制（${formatLimitDetail(size, MAX_FILE_BYTES)}）。`);
     const start = cursor + 512;
     const end = start + size;
     const paddedEnd = start + Math.ceil(size / 512) * 512;
@@ -399,7 +428,12 @@ export async function reviewPackage(manifest, options = {}) {
     verifyIntegrity(compressed, manifest.dist);
     let archive;
     diagnostics.phase = 'package_archive';
-    try { archive = gunzipSync(compressed, { maxOutputLength: MAX_ARCHIVE_BYTES }); } catch { failed('npm 发布包 gzip 格式无效、损坏或解压后超过大小限制。'); }
+    try {
+      archive = gunzipSync(compressed, { maxOutputLength: MAX_ARCHIVE_BYTES });
+    } catch (error) {
+      if (error?.code === 'ERR_BUFFER_TOO_LARGE') blocked(`npm 发布包解压后超过大小限制（上限 ${formatBytes(MAX_ARCHIVE_BYTES)}）。`);
+      failed('npm 发布包 gzip 格式无效或已损坏。');
+    }
     coverage.archiveBytes = archive.length;
     const files = parseTar(archive);
     coverage.totalFiles = files.length;
