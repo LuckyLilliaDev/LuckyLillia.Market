@@ -129,7 +129,7 @@ test('没有写权限的人回复 /approve 只算普通评论，仍需通过审�
   await f.run({ event: approval(f.state.issue, user) });
   assert.equal(f.reviews.length, 1);
   assert.equal(f.merges.length, 0);
-  assert.match(f.comments.at(-1).body, /登记暂缓/);
+  assert.match(f.comments.at(-1).body, /自动审查未通过/);
   assert.ok(f.logs.some(message => message.includes('author 没有写权限')));
 });
 
@@ -154,6 +154,7 @@ for (const status of ['blocked', 'error']) {
     assert.deepEqual(f.comments[0], previous);
     assert.ok(f.comments[1].body.includes(`<!-- market-registration-version: ${name}@${version} -->`));
     const visible = f.comments[1].body.replace(/<!--[\s\S]*?-->/g, '');
+    assert.match(visible, status === 'error' ? /自动审查未完成/ : /自动审查未通过/);
     assert.match(visible, /请根据本次摘要处理/);
     assert.match(visible, /actions\/runs\/100\/attempts\/1/);
     assert.doesNotMatch(visible, /market-registration|"summary"|"approved"|"findings"/);

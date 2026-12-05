@@ -147,7 +147,19 @@ export async function registerIssue({ github = new GitHub(), issue, checkVersion
       return;
     }
     if (!result.accepted) {
-      await comment(`登记暂缓，尚未写入目录。发布新版本后可在此 Issue 新增评论触发检查；需要重试同一版本时，请编辑此 Issue 或重新运行登记工作流。维护者确认无误时，可回复 <code>/approve</code> 直接批准。\n\n${reviewSummary(result.assessment)}`);
+      const status = result.assessment.status === 'error' ? '自动审查未完成' : '自动审查未通过';
+      const checked = result.version ? `（版本 <code>${literal(result.version)}</code>）` : '';
+      const summary = reviewSummary(result.assessment);
+      await comment([
+        `**${status}**${checked}，暂未收录到插件市场。`,
+        summary ? `> ${summary}` : null,
+        [
+          '**后续操作**',
+          '- **发布新版本到 npm 后**：直接在此 Issue 下回复评论，即可自动检查新版本。',
+          '- **重试当前版本**：编辑此 Issue 内容即可重新触发检查（维护者也可重跑工作流）。',
+          '- **维护者手动批准**：确认无误后，回复 <code>/approve</code> 可跳过 AI 审查，直接批准登记。',
+        ].join('\n'),
+      ].filter(Boolean).join('\n\n'));
       return;
     }
     if (branchCatalog === undefined) {
