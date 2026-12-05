@@ -12,7 +12,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-aiimgdetector",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "category": "chat",
     "title": "AI 图片检测",
     "description": "对着图片或视频回复「ai吗」（或者「ai吗」后面直接带图或视频），通过 OpenAI 水印检测、可选的 SynthID 检测和看图模型判断是否由 AI 生成。视频整段送 OpenAI 和 SynthID 检测，不走看图模型。",
