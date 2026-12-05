@@ -64,7 +64,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-milky",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "category": "adapter",
     "title": "Milky",
     "description": "通过 NTQQ 提供 Milky HTTP API、WebSocket、SSE 和 Webhook。需要安装并启用 NTQQ 协议插件。",
@@ -75,7 +75,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-nt-protocol",
-    "version": "1.1.4",
+    "version": "1.1.5",
     "category": "protocol",
     "title": "NTQQ 协议",
     "description": "扫码、快速登录或桥接官方 QQ 客户端，为 OneBot、Milky、Satori 和 WebQQ 提供 NTQQ 账号服务",
@@ -85,9 +85,9 @@
     },
     "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-ntqq-protocol",
     "github": {
-      "tag": "v1.1.4",
-      "asset": "luckylillia-dev-plugin-nt-protocol-1.1.4.tgz",
-      "integrity": "sha512-0Y4anhZ7ZOxRtwnorxEJQGHMu5L074jlYWjSbqO0nulQdaMlcfgUf79sr2icapSFJ2LnK4fQ5zBR7N1445+Y+g=="
+      "tag": "v1.1.5",
+      "asset": "luckylillia-dev-plugin-nt-protocol-1.1.5.tgz",
+      "integrity": "sha512-GzgI6WTpMIp/SZJmIRXlqkloM2TC/KWLBBs2Bhx1VTRd0nIa85uVsF38EIr9CmxPsX7oKmKarlLOdo2ZpDVB7g=="
     }
   },
   {
@@ -103,7 +103,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-onebot11",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "category": "adapter",
     "title": "OneBot 11",
     "description": "通过 NTQQ 提供 OneBot 11 HTTP、正向和反向 WebSocket、HTTP POST 上报。",
@@ -184,7 +184,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-webqq",
-    "version": "1.0.5",
+    "version": "1.0.6",
     "category": "tool",
     "title": "WebQQ",
     "description": "在 WebUI 里像 QQ 客户端一样收发消息，查看好友、群聊、通知和群文件。",
