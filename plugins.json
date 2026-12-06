@@ -103,7 +103,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-onebot11",
-    "version": "1.1.1",
+    "version": "1.2.0",
     "category": "adapter",
     "title": "OneBot 11",
     "description": "通过 NTQQ 提供 OneBot 11 HTTP、正向和反向 WebSocket、HTTP POST 上报。",
