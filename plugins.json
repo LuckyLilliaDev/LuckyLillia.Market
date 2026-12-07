@@ -196,7 +196,7 @@
   },
   {
     "name": "llbot-plugin-subx",
-    "version": "0.1.1",
+    "version": "0.2.1",
     "category": "chat",
     "title": "SubX 解析与订阅",
     "description": "B站、抖音与小红书卡片预览，扫码登录与定时订阅推送",
