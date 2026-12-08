@@ -208,7 +208,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-webqq",
-    "version": "1.0.7",
+    "version": "1.0.8",
     "category": "tool",
     "title": "WebQQ",
     "description": "在 WebUI 里像 QQ 客户端一样收发消息，查看好友、群聊、通知和群文件。",
@@ -220,7 +220,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-webqq-official",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "tool",
     "title": "WebQQ官机版",
     "description": "官方 QQ 机器人版 WebQQ 聊天客户端，支持群聊、私聊、频道消息收发、Markdown 与被动回复窗口提示",
