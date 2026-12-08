@@ -113,6 +113,18 @@
     "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-onebot11"
   },
   {
+    "name": "@luckylillia-dev/plugin-poke-back",
+    "version": "1.0.0",
+    "category": "chat",
+    "title": "自动戳回去",
+    "description": "收到戳一戳且目标为自己时自动戳回去，支持群聊与私聊、延迟回复、冷却防刷与可选文字回复，仅支持 NTQQ 协议。",
+    "author": {
+      "name": "linyuchen"
+    },
+    "repository": "https://github.com/linyuchen/lucky-lillia-plugin-poke-back",
+    "icon": "assets/icon.svg"
+  },
+  {
     "name": "@luckylillia-dev/plugin-repeat-mute",
     "version": "1.2.1",
     "category": "chat",
