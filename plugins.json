@@ -207,6 +207,18 @@
     "icon": "assets/icon.svg"
   },
   {
+    "name": "@luckylillia-dev/plugin-webqq-official",
+    "version": "1.0.0",
+    "category": "tool",
+    "title": "WebQQ官机版",
+    "description": "官方 QQ 机器人版 WebQQ 聊天客户端，支持群聊、私聊、频道消息收发、Markdown 与被动回复窗口提示",
+    "author": {
+      "name": "LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-webqq-official",
+    "icon": "assets/icon.svg"
+  },
+  {
     "name": "llbot-plugin-subx",
     "version": "0.2.1",
     "category": "chat",
