@@ -147,6 +147,18 @@
     "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-satori-onebot11"
   },
   {
+    "name": "@luckylillia-dev/plugin-special-title",
+    "version": "1.0.0",
+    "category": "chat",
+    "title": "群头衔设置",
+    "description": "群成员发送「头衔 <具体头衔>」自助设置专属群头衔，支持屏蔽词过滤。仅支持 NTQQ 协议，且机器人账号须为本群群主。",
+    "author": {
+      "name": "linyuchen"
+    },
+    "repository": "https://github.com/linyuchen/lucky-lillia-plugin-special-title",
+    "icon": "assets/icon.png"
+  },
+  {
     "name": "@luckylillia-dev/plugin-telegram-protocol",
     "version": "0.1.1",
     "category": "protocol",
