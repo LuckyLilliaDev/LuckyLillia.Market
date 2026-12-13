@@ -63,6 +63,18 @@
     "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-ffmpeg"
   },
   {
+    "name": "@luckylillia-dev/plugin-github-preview",
+    "version": "1.0.0",
+    "category": "chat",
+    "title": "GitHub 预览",
+    "description": "自动识别 GitHub 仓库、Issue、PR、Release、Commit、代码文件与用户/组织主页链接，通过 API 绘制卡片截图回复。",
+    "author": {
+      "name": "LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-github-preview",
+    "icon": "assets/icon.svg"
+  },
+  {
     "name": "@luckylillia-dev/plugin-milky",
     "version": "1.0.2",
     "category": "adapter",
@@ -118,6 +130,17 @@
     },
     "repository": "https://github.com/linyuchen/lucky-lillia-plugin-poke-back",
     "icon": "assets/icon.svg"
+  },
+  {
+    "name": "@luckylillia-dev/plugin-puppeteer",
+    "version": "1.0.0",
+    "category": "service",
+    "title": "Puppeteer 浏览器服务",
+    "description": "共享无头浏览器（Chromium）渲染与截图服务，自动查找本机 Chrome / Edge / Chromium 并复用宿主代理，供网页预览等插件使用。",
+    "author": {
+      "name": "LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-puppeteer"
   },
   {
     "name": "@luckylillia-dev/plugin-repeat-mute",
