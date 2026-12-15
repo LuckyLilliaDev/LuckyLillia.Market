@@ -258,5 +258,17 @@
       "name": "UnsplashZ"
     },
     "repository": "https://github.com/UnsplashZ/llbot-plugin-subx"
+  },
+  {
+    "name": "luckylillia-plugin-remote-deploy",
+    "version": "0.1.0",
+    "category": "tool",
+    "title": "远程部署",
+    "description": "通过 SSH 在 Linux 上部署和更新 LLBot，查看服务器资源并通过 SSH 隧道访问原版 WebUI。",
+    "author": {
+      "name": "chail233",
+      "url": "https://github.com/chail233"
+    },
+    "repository": "https://github.com/chail233/LLBotRemoteDeploy"
   }
 ]
