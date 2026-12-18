@@ -27,14 +27,15 @@
   },
   {
     "name": "@luckylillia-dev/plugin-aiprovider",
-    "version": "1.0.2",
+    "version": "1.2.0",
     "category": "service",
     "title": "AI 服务",
-    "description": "在这里配置 AI 服务的接口地址、API Key 和模型列表，由其他插件选择服务和模型。支持 DeepSeek 等 OpenAI 兼容接口",
+    "description": "集中管理 AI 服务的接口地址、API Key 和模型列表，供其他插件选择使用。支持 OpenAI 兼容接口（DeepSeek 等）、Google Gemini 原生接口与 Anthropic Claude 原生接口，并可选向 Harness 提供跨模型调用工具",
     "author": {
       "name": "linyuchen"
     },
-    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-aiprovider"
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-aiprovider",
+    "icon": "assets/icon.svg"
   },
   {
     "name": "@luckylillia-dev/plugin-blipreview",
@@ -50,6 +51,18 @@
     "screenshots": [
       "assets/demo.png"
     ]
+  },
+  {
+    "name": "@luckylillia-dev/plugin-chat-recorder",
+    "version": "1.1.0",
+    "category": "tool",
+    "title": "聊天记录",
+    "description": "跨协议自动保存群聊与私聊聊天记录到 SQLite，支持媒体下载及 Harness 检索查询",
+    "author": {
+      "name": "LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-chat-recorder",
+    "icon": "assets/icon.svg"
   },
   {
     "name": "@luckylillia-dev/plugin-ffmpeg",
@@ -73,6 +86,18 @@
     },
     "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-github-preview",
     "icon": "assets/icon.svg"
+  },
+  {
+    "name": "@luckylillia-dev/plugin-harness",
+    "version": "1.0.0",
+    "category": "tool",
+    "title": "Harness",
+    "description": "幸运莉莉娅 Harness，让 AI 控制框架，可编写插件，调用工具",
+    "author": {
+      "name": "linyuchen"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-harness",
+    "icon": "assets/icon.png"
   },
   {
     "name": "@luckylillia-dev/plugin-milky",
@@ -175,6 +200,18 @@
     },
     "repository": "https://github.com/linyuchen/lucky-lillia-plugin-special-title",
     "icon": "assets/icon.png"
+  },
+  {
+    "name": "@luckylillia-dev/plugin-stickers",
+    "version": "1.2.0",
+    "category": "chat",
+    "title": "表情包库",
+    "description": "可视化管理表情包图片/GIF，支持 WebUI 人工/AI 打标、批量上传与目录导入，并向 Harness 提供表情包检索、原生发送、自动重命名收录与修改/删除工具",
+    "author": {
+      "name": "LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-stickers",
+    "icon": "assets/icon.svg"
   },
   {
     "name": "@luckylillia-dev/plugin-telegram-protocol",
