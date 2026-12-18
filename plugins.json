@@ -101,7 +101,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-harness",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "tool",
     "title": "Harness",
     "description": "幸运莉莉娅 Harness，让 AI 控制框架，可编写插件，调用工具",
