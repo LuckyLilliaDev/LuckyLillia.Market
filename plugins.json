@@ -65,6 +65,18 @@
     "icon": "assets/icon.svg"
   },
   {
+    "name": "@luckylillia-dev/plugin-deepseek-search",
+    "version": "1.0.0",
+    "category": "tool",
+    "title": "DeepSeek 搜索",
+    "description": "通过 DeepSeek Search API 向 Harness 提供 web_search 实时联网搜索工具",
+    "author": {
+      "name": "LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-deepseek-search",
+    "icon": "assets/icon.svg"
+  },
+  {
     "name": "@luckylillia-dev/plugin-ffmpeg",
     "version": "1.1.5",
     "category": "service",
