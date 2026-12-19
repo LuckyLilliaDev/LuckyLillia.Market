@@ -330,18 +330,5 @@
       "url": "https://github.com/chail233"
     },
     "repository": "https://github.com/chail233/LLBotRemoteDeploy"
-  },
-  {
-    "name": "luckylillia-plugin-zanwo",
-    "version": "1.0.3",
-    "category": "chat",
-    "title": "赞我",
-    "description": "QQ 名片点赞：赞我、赞@、赞+QQ号、订阅每日自动点赞，并向 Harness 提供 like_qq_profile 工具与「AI 自主决策」模式。每个功能都有独立开关，仅在 NTQQ 协议插件已安装且账号在线时生效。",
-    "author": {
-      "name": "gxh6438",
-      "url": "https://github.com/gxh6438"
-    },
-    "repository": "https://github.com/gxh6438/lucky-lillia-plugin-zanwo",
-    "icon": "assets/icon.svg"
   }
 ]
