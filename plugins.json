@@ -112,6 +112,17 @@
     "icon": "assets/icon.png"
   },
   {
+    "name": "@luckylillia-dev/plugin-mcp-server",
+    "version": "0.1.0",
+    "category": "tool",
+    "title": "MCP 服务",
+    "description": "把机器人的 AI 工具（QQ 群管理、QQ 空间、B 站、GitHub 等插件提供的工具）通过 MCP 提供给 Claude Code 等客户端，用 WebUI 的登录鉴权，调用者按主人对待。",
+    "author": {
+      "name": "LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-mcp-server"
+  },
+  {
     "name": "@luckylillia-dev/plugin-milky",
     "version": "1.1.0",
     "category": "adapter",
