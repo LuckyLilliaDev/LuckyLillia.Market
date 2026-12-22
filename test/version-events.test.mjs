@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { metadataToPlugin } from '../scripts/catalog.mjs';
+import { MarketError, checkRepository, fetchPackage, metadataToPlugin } from '../scripts/catalog.mjs';
 import { GitHub, stableKey } from '../scripts/github.mjs';
 import { scanEvent } from '../scripts/scan-versions.mjs';
 
@@ -262,5 +262,60 @@ test('定时和手动扫描继续检查完整目录，不向单个 Issue 发送�
     assert.equal(f.requests.length, 0);
     assert.equal(f.reports[0].plugins, 2);
     assert.equal(f.reports[0].issue, undefined);
+  }
+});
+
+test('fetchPackage 与 checkRepository 能准确识别 npm unpublish 和私有 GitHub 仓库', async () => {
+  await assert.rejects(
+    fetchPackage('demo-unpub', {
+      fetchImpl: async () => Response.json({
+        _id: 'demo-unpub', name: 'demo-unpub',
+        time: { created: '2026-01-01T00:00:00.000Z', unpublished: { time: '2026-01-02T00:00:00.000Z', versions: ['1.0.0'] } },
+      }),
+    }),
+    { code: 'PACKAGE_UNPUBLISHED' },
+  );
+  await assert.rejects(
+    checkRepository('https://github.com/owner/secret', {
+      fetchImpl: async () => Response.json({ full_name: 'owner/secret', private: true }),
+    }),
+    { code: 'REPOSITORY_PRIVATE' },
+  );
+});
+
+test('定时扫描检测到 npm unpublish/404 或 GitHub 仓库 404/私有 时自动下架，网络或限流异常绝不下架', async () => {
+  for (const code of ['PACKAGE_UNPUBLISHED', 'PACKAGE_NOT_FOUND', 'REPOSITORY_NOT_FOUND', 'REPOSITORY_PRIVATE']) {
+    const f = fixture();
+    const result = await f.run({
+      env: { GITHUB_EVENT_NAME: 'schedule' },
+      resolve: async packageName => {
+        if (packageName === name) throw new MarketError(`失效原因:${code}`, { code });
+        return resolvedAt('1.0.0', packageName);
+      },
+    });
+    assert.equal(result.changed, true);
+    assert.deepEqual(f.state.catalog.map(item => item.name), ['@author/other']);
+    assert.equal(f.issueReports.length, 1);
+    assert.equal(f.issueReports[0].title, `插件已自动下架：${name}`);
+    assert.match(f.issueReports[0].body, new RegExp(code.replaceAll('_', '\\\\_')));
+  }
+
+  // Transient / retryable errors must NEVER auto-delist
+  for (const err of [
+    new MarketError('网络超时', { code: 'NETWORK_ERROR', retryable: true }),
+    new MarketError('GitHub 限流', { code: 'HTTP_403', retryable: true }),
+    new MarketError('npm 502', { code: 'HTTP_502', retryable: true }),
+  ]) {
+    const f = fixture();
+    const result = await f.run({
+      env: { GITHUB_EVENT_NAME: 'schedule' },
+      resolve: async packageName => {
+        if (packageName === name) throw err;
+        return resolvedAt('1.0.0', packageName);
+      },
+    });
+    assert.equal(result.changed, false);
+    assert.deepEqual(f.state.catalog.map(item => item.name), [name, '@author/other']);
+    assert.equal(f.issueReports[0].title, `插件更新暂缓：${name}`);
   }
 });

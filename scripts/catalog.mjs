@@ -279,6 +279,10 @@ export async function fetchPackage(name, { version, fetchImpl = globalThis.fetch
     if (error.code === 'HTTP_404') fail('npm 上不存在这个包，请先发布插件再登记。', 'PACKAGE_NOT_FOUND');
     throw error;
   }
+  if (object(packument) && packument.name === name && object(packument.time?.unpublished)
+    && (!object(packument.versions) || Object.keys(packument.versions).length === 0)) {
+    fail('npm 包已被作者撤销发布（unpublished）。', 'PACKAGE_UNPUBLISHED');
+  }
   if (!object(packument) || packument.name !== name || !object(packument.versions)) fail('npm 返回的包信息不完整或包名不匹配。', 'INVALID_PACKAGE');
   const resolved = version ?? packument['dist-tags']?.latest;
   if (!isVersion(resolved)) fail('npm 包没有有效的 latest 版本。', 'INVALID_VERSION');
@@ -299,6 +303,9 @@ export async function checkRepository(repository, { fetchImpl = globalThis.fetch
   } catch (error) {
     if (error.code === 'HTTP_404') fail('repository 指向的 GitHub 仓库不存在或不是公开仓库，请修正 package.json.repository 后发布新版本。', 'REPOSITORY_NOT_FOUND');
     throw error;
+  }
+  if (object(result) && result.private === true) {
+    fail('repository 指向的 GitHub 仓库已设为私有，无法公开访问。', 'REPOSITORY_PRIVATE');
   }
   if (!object(result) || result.private !== false || typeof result.full_name !== 'string' || result.full_name.toLowerCase() !== `${owner}/${repo}`.toLowerCase()) fail('repository 必须指向可公开访问的 GitHub 仓库。', 'INVALID_REPOSITORY');
   return canonical;

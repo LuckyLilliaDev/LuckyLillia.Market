@@ -34,8 +34,18 @@ export function versionIssueBody(report, env = process.env) {
   ].join('\n\n');
 }
 
+export function delistedIssueBody(report, env = process.env) {
+  return [
+    `检测到插件 <code>${literal(report.name)}</code>（原目录版本 <code>${literal(report.previous)}</code>）已失效，已自动从市场目录中下架。`,
+    reviewSummary(report.assessment),
+    versionReportLink(env),
+    '如后续恢复公开 npm 包与 GitHub 仓库，可重新提交插件登记 Issue 入库。',
+  ].join('\n\n');
+}
+
 export function versionCommentBody(result, env = process.env) {
   const report = result.reports[0];
+  if (report?.assessment?.status === 'removed') return delistedIssueBody(report, env);
   if (report && !report.assessment.approved) return versionIssueBody(report, env);
   const state = report
     ? `版本 <code>${literal(report.version)}</code> 审查通过，${result.changed ? '已更新市场目录。' : '目录在审查期间发生变化，本次未写入更新。'}`

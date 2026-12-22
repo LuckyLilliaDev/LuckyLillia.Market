@@ -129,7 +129,7 @@
     "title": "Milky",
     "description": "通过 NTQQ 提供 Milky HTTP API、WebSocket、SSE 和 Webhook。需要安装并启用 NTQQ 协议插件。",
     "author": {
-      "name": "LuckyLilliaDev"
+      "name": "linyuchen"
     },
     "repository": "https://github.com/linyuchen/lucky-lillia-plugin-milky"
   },
@@ -153,7 +153,7 @@
     "title": "邮件通知",
     "description": "监控 NTQQ 账号掉线，以及 OneBot 11、Milky 连接断开，通过 SMTP 发邮件提醒。支持登录前测试邮件。",
     "author": {
-      "name": "LuckyLilliaDev"
+      "name": "linyuchen"
     },
     "repository": "https://github.com/linyuchen/lucky-lillia-plugin-ntqq-offline-email"
   },
@@ -164,7 +164,7 @@
     "title": "OneBot 11",
     "description": "通过 NTQQ 提供 OneBot 11 HTTP、正向和反向 WebSocket、HTTP POST 上报。",
     "author": {
-      "name": "LuckyLilliaDev"
+      "name": "linyuchen"
     },
     "repository": "https://github.com/linyuchen/lucky-lillia-plugin-onebot11",
     "icon": "assets/icon.svg"
@@ -210,7 +210,7 @@
     "title": "Satori OneBot 11 扩展",
     "description": "在 Satori 上提供旧版的 /v1/internal/onebot11/<action> 接口，动作由 OneBot 11 插件执行，不需要开启它的 HTTP 或 WebSocket 连接。",
     "author": {
-      "name": "LuckyLilliaDev"
+      "name": "linyuchen"
     },
     "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-satori-onebot11"
   },
@@ -293,7 +293,7 @@
     "title": "WebQQ",
     "description": "在 WebUI 里像 QQ 客户端一样收发消息，查看好友、群聊、通知和群文件。",
     "author": {
-      "name": "LuckyLilliaDev"
+      "name": "linyuchen"
     },
     "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-webqq",
     "icon": "assets/icon.svg"
@@ -332,18 +332,5 @@
       "url": "https://github.com/chail233"
     },
     "repository": "https://github.com/chail233/LLBotRemoteDeploy"
-  },
-  {
-    "name": "luckylillia-plugin-zanwo",
-    "version": "1.0.3",
-    "category": "chat",
-    "title": "赞我",
-    "description": "QQ 名片点赞：赞我、赞@、赞+QQ号、订阅每日自动点赞，并向 Harness 提供 like_qq_profile 工具与「AI 自主决策」模式。每个功能都有独立开关，仅在 NTQQ 协议插件已安装且账号在线时生效。",
-    "author": {
-      "name": "gxh6438",
-      "url": "https://github.com/gxh6438"
-    },
-    "repository": "https://github.com/gxh6438/lucky-lillia-plugin-zanwo",
-    "icon": "assets/icon.svg"
   }
 ]

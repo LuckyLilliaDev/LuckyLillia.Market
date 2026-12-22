@@ -3,9 +3,18 @@ import { pathToFileURL } from 'node:url';
 import { isPackageName, isVersion, preserveImageBlanks, resolvePlugin } from './catalog.mjs';
 import { reviewPackage } from './review.mjs';
 import { GitHub, output, same, saveReport, stableKey } from './github.mjs';
-import { versionCommentBody, versionIssueBody } from './pr-description.mjs';
+import { delistedIssueBody, versionCommentBody, versionIssueBody } from './pr-description.mjs';
 
 const ISSUE_PREFIX = '插件更新暂缓：';
+const DELIST_ISSUE_PREFIX = '插件已自动下架：';
+
+// Only permanent, definitive unavailability triggers automatic delisting; transient network/rate-limit errors never do.
+export const DELIST_ERROR_CODES = new Set([
+  'PACKAGE_UNPUBLISHED',
+  'PACKAGE_NOT_FOUND',
+  'REPOSITORY_NOT_FOUND',
+  'REPOSITORY_PRIVATE',
+]);
 
 function versionIssueName(issue) {
   if (!issue || issue.pull_request || issue.state !== 'open'
@@ -37,7 +46,23 @@ export async function scanCatalog(catalog, { resolve = resolvePlugin, review = r
       reports.push({ name: plugin.name, previous: plugin.version, version, assessment });
       if (assessment.approved) updates.push({ ...resolved, previous: plugin.version, previousPlugin: plugin });
     } catch (error) {
-      reports.push({ name: plugin.name, version, assessment: { approved: false, status: 'error', summary: error.message, retryable: Boolean(error.retryable) } });
+      if (DELIST_ERROR_CODES.has(error.code) && !error.retryable) {
+        reports.push({
+          name: plugin.name,
+          previous: plugin.version,
+          assessment: { approved: false, status: 'removed', code: error.code, summary: error.message, retryable: false },
+        });
+        updates.push({
+          name: plugin.name,
+          previous: plugin.version,
+          previousPlugin: plugin,
+          remove: true,
+          code: error.code,
+          reason: error.message,
+        });
+      } else {
+        reports.push({ name: plugin.name, version, assessment: { approved: false, status: 'error', summary: error.message, retryable: Boolean(error.retryable) } });
+      }
     }
   }
   return { updates, reports };
@@ -48,6 +73,14 @@ export function applyUpdates(catalog, updates) {
   const plugins = [...catalog.plugins];
   let changed = false;
   for (const update of updates) {
+    if (update.remove) {
+      const index = plugins.findIndex(plugin => plugin.name === update.name);
+      if (index < 0 || plugins[index].version !== update.previous) continue;
+      if (update.previousPlugin && !same(plugins[index], update.previousPlugin)) continue;
+      plugins.splice(index, 1);
+      changed = true;
+      continue;
+    }
     const index = plugins.findIndex(plugin => plugin.name === update.plugin.name);
     if (index < 0 || plugins[index].version !== update.previous) continue;
     if (update.previousPlugin && !same(plugins[index], update.previousPlugin)) continue;
@@ -82,16 +115,28 @@ export async function scanVersions({ github = new GitHub(), resolve, review, iss
     return result;
   };
   for (const report of reports.filter(report => !report.assessment.approved)) {
-    await github.reportIssue(`${report.name}@${report.version ?? 'metadata'}`, `${ISSUE_PREFIX}${report.name}${report.version ? `@${report.version}` : ''}`,
-      versionIssueBody(report, env));
+    if (report.assessment.status === 'removed') {
+      await github.reportIssue(`${report.name}@delisted`, `${DELIST_ISSUE_PREFIX}${report.name}`,
+        delistedIssueBody(report, env));
+    } else {
+      await github.reportIssue(`${report.name}@${report.version ?? 'metadata'}`, `${ISSUE_PREFIX}${report.name}${report.version ? `@${report.version}` : ''}`,
+        versionIssueBody(report, env));
+    }
   }
   if (!updates.length) return finish({ changed: false, reports, ...(reason ? { reason } : {}) });
+  const hasRemovals = updates.some(update => update.remove);
+  const hasVersionUpdates = updates.some(update => !update.remove);
+  const commitMessage = hasRemovals && hasVersionUpdates
+    ? 'Update approved plugin versions and remove unavailable plugins'
+    : hasRemovals
+      ? 'Remove unavailable plugins'
+      : 'Update approved plugin versions';
   for (let attempt = 0; attempt < 3; attempt++) {
     const current = await github.snapshot(branch);
     const next = applyUpdates(current, updates);
     if (!next.changed) return finish({ changed: false, reports });
     try {
-      const sha = await github.commitCatalog(branch, current, next.plugins, 'Update approved plugin versions');
+      const sha = await github.commitCatalog(branch, current, next.plugins, commitMessage);
       await output('changed', 'true');
       await output('sha', sha);
       return finish({ changed: true, reports, sha });
