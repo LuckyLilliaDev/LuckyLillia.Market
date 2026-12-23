@@ -12,7 +12,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-aiimgdetector",
-    "version": "1.1.1",
+    "version": "1.2.0",
     "category": "chat",
     "title": "AI 图片检测",
     "description": "对着图片或视频回复「ai吗」（或者「ai吗」后面直接带图或视频），通过 OpenAI 水印检测、可选的 SynthID 检测和看图模型判断是否由 AI 生成。视频整段送 OpenAI 和 SynthID 检测，不走看图模型。",
@@ -27,7 +27,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-aiprovider",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "category": "service",
     "title": "AI 服务",
     "description": "集中管理 AI 服务的接口地址、API Key 和模型列表，供其他插件选择使用。支持 OpenAI 兼容接口（DeepSeek 等）、Google Gemini 原生接口与 Anthropic Claude 原生接口，并可选向 Harness 提供跨模型调用工具",
@@ -89,7 +89,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-github-preview",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "category": "chat",
     "title": "GitHub 预览",
     "description": "自动识别 GitHub 仓库、Issue、PR、Release、Commit、代码文件与用户/组织主页链接，通过 API 绘制卡片截图回复。",
@@ -176,7 +176,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-poke-back",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "chat",
     "title": "自动戳回去",
     "description": "收到戳一戳且目标为自己时自动戳回去，支持群聊与私聊、延迟回复、冷却防刷与可选文字回复，仅支持 NTQQ 协议。",
@@ -199,14 +199,15 @@
   },
   {
     "name": "@luckylillia-dev/plugin-repeat-mute",
-    "version": "1.2.1",
+    "version": "1.2.2",
     "category": "chat",
     "title": "复读禁言",
     "description": "检测 QQ 群里的文字、图片和表情复读，随机禁言部分跟读成员。官 Bot 需要接收所有群消息及群管理权限。",
     "author": {
       "name": "LuckyLilliaDev"
     },
-    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-repeat-mute"
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-repeat-mute",
+    "icon": "assets/icon.svg"
   },
   {
     "name": "@luckylillia-dev/plugin-satori-onebot11",
@@ -233,7 +234,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-stickers",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "category": "chat",
     "title": "表情包库",
     "description": "可视化管理表情包图片/GIF，支持 WebUI 人工/AI 打标、批量上传与目录导入，并向 Harness 提供表情包检索、原生发送、自动重命名收录与修改/删除工具",
@@ -245,7 +246,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-telegram-protocol",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "category": "protocol",
     "title": "Telegram",
     "description": "用 Bot Token 接入 Telegram 机器人，插件和 Satori 客户端可以在 Telegram 的私聊、群组、话题和频道里收发消息",
@@ -257,7 +258,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-theme-liuguang",
-    "version": "1.0.6",
+    "version": "1.0.7",
     "category": "theme",
     "title": "琉光主题",
     "description": "流动极光、折射玻璃、鼠标悬停倾斜、水面与卡片倒影。亮暗模式统一使用深色外观。",
@@ -280,7 +281,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-theme-paper",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "category": "theme",
     "title": "素纸主题",
     "description": "米白与炭黑的纯色背景、直角卡片。通过 WebUI 页面设置选择主题与亮暗模式。",
@@ -305,7 +306,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-webqq-official",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "category": "tool",
     "title": "WebQQ官机版",
     "description": "官方 QQ 机器人版 WebQQ 聊天客户端，支持群聊、私聊、频道消息收发、Markdown 与被动回复窗口提示",
