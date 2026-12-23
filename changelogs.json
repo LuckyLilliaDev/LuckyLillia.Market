@@ -4,6 +4,36 @@
       "version": "1.1.1",
       "date": "2026-12-05",
       "body": "- fix(synthid): adapt to vZ4jac RPC protocol and response wrapper"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-05",
+      "body": "- feat: check videos and image or video files\n- fix(synthid): retry a dropped connection once, give videos two minutes"
+    },
+    {
+      "version": "1.0.5",
+      "date": "2026-11-24",
+      "body": "- fix: remove SynthID brand mention from detection reply copy"
+    },
+    {
+      "version": "1.0.4",
+      "date": "2026-11-21",
+      "body": "- release: 1.0.4 under the @luckylillia-dev scope"
+    },
+    {
+      "version": "1.0.3",
+      "date": "2026-11-17",
+      "body": "- feat: release v1.0.3 with JavaScript-only SynthID runtime"
+    },
+    {
+      "version": "1.0.2",
+      "date": "2026-11-17",
+      "body": "- Update README to remove outdated information\n- feat: release v1.0.2 with pure HTTP SynthID detection"
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-11-11",
+      "body": "chore: release v1.0.1"
     }
   ],
   "@luckylillia-dev/plugin-aiprovider": [
@@ -11,6 +41,16 @@
       "version": "1.2.0",
       "date": "2026-12-18",
       "body": "- Revise README for clarity and updated instructions\n- feat: add Gemini, Anthropic, Responses API, and Harness tools support\n- feat: add custom SVG plugin icon\n- feat: track prompt cache token usage and release 1.2.0"
+    },
+    {
+      "version": "1.0.2",
+      "date": "2026-11-21",
+      "body": "- release: 1.0.2 under the @luckylillia-dev scope"
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-11-11",
+      "body": "Release v1.0.1"
     }
   ],
   "@luckylillia-dev/plugin-blipreview": [
@@ -18,6 +58,46 @@
       "version": "1.1.3",
       "date": "2026-11-24",
       "body": "- fix: omit the summary line when B站 has no official summary\n- feat: detect missing or inactive AI provider in settings editor"
+    },
+    {
+      "version": "1.1.2",
+      "date": "2026-11-21",
+      "body": "- release: 1.1.2"
+    },
+    {
+      "version": "1.1.1",
+      "date": "2026-11-21",
+      "body": "- release: 1.1.1"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-11-21",
+      "body": "- release: 1.1.0 under the @luckylillia-dev scope"
+    },
+    {
+      "version": "1.0.18",
+      "date": "2026-11-17",
+      "body": "- fix: use cover images with readable Bilibili preview text"
+    },
+    {
+      "version": "1.0.17",
+      "date": "2026-11-12",
+      "body": "- fix: support current NTQQ cards and simplify plugin metadata"
+    },
+    {
+      "version": "1.0.16",
+      "date": "2026-11-12",
+      "body": "- fix: simplify Bilibili login commands"
+    },
+    {
+      "version": "1.0.15",
+      "date": "2026-11-12",
+      "body": "- Revise README for clarity and feature updates\n- fix: embed Bilibili previews in a single Markdown message"
+    },
+    {
+      "version": "1.0.14",
+      "date": "2026-11-11",
+      "body": "chore: release v1.0.14"
     }
   ],
   "@luckylillia-dev/plugin-chat-recorder": [
@@ -39,6 +119,31 @@
       "version": "1.1.5",
       "date": "2026-12-08",
       "body": "- feat: add libdav1d AV1 decoding and android-arm64 support, release 1.1.5"
+    },
+    {
+      "version": "1.1.4",
+      "date": "2026-12-05",
+      "body": "- feat: split FFmpeg native packages and publish them to official npm\n- refactor: remove custom native metadata from FFmpeg packages"
+    },
+    {
+      "version": "1.1.3",
+      "date": "2026-11-23",
+      "body": "- chore: add author field and release 1.1.3"
+    },
+    {
+      "version": "1.1.2",
+      "date": "2026-11-21",
+      "body": "- release: 1.1.2 from prebuilt native modules"
+    },
+    {
+      "version": "1.1.1",
+      "date": "2026-11-21",
+      "body": "- release: 1.1.1 under the @luckylillia-dev scope"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-11-17",
+      "body": "Release v1.1.0"
     }
   ],
   "@luckylillia-dev/plugin-github-preview": [
@@ -53,6 +158,16 @@
       "version": "1.1.0",
       "date": "2026-12-21",
       "body": "- feat(tools): use the Bot core's tools registry, keep our own as a fallback\n- fix(toolchain): support @cordisjs/timer and add concise README\n- feat: migrate to core builtin:tools and SDK 1.3.0 (v1.1.0)"
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-12-18",
+      "body": "- feat(prompt): include default chat persona in built-in prompt and bump to 1.0.1"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-18",
+      "body": "fix(ci): use published npm dependencies and vendor sdk in publish workflow"
     }
   ],
   "@luckylillia-dev/plugin-mcp-server": [
@@ -67,6 +182,21 @@
       "version": "1.1.0",
       "date": "2026-12-14",
       "body": "- feat: expose WS/SSE connection status and emit connection-change events (v1.1.0)"
+    },
+    {
+      "version": "1.0.2",
+      "date": "2026-12-05",
+      "body": "- build: externalize NTQQ public API imports and drop duplicate FFmpeg bridge\n- release: 1.0.2"
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-11-28",
+      "body": "- feat: declare launch flags and environment variables for the HTTP server and webhook\n- refactor: declare launch settings in llbot.launch\n- feat: take the HTTP path prefix at launch as well"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-11-21",
+      "body": "release: 1.0.0 under the @luckylillia-dev scope\n\n- Rename the package to @luckylillia-dev/plugin-milky and depend on\n  @luckylillia-dev/plugin-sdk and @luckylillia-dev/plugin-nt-protocol\n- Build against the NTQQ public API at its @luckylillia-dev/plugin-nt-protocol\n  1.0.3 commit"
     }
   ],
   "@luckylillia-dev/plugin-nt-protocol": [
@@ -74,6 +204,51 @@
       "version": "1.3.0",
       "date": "2026-12-21",
       "body": "- fix(logger): guard defaultFormatters for cordis 4.0.0-rc.15 compatibility\n- feat: expand universal forward/notice events and migrate to Cordis 4 SDK"
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-18",
+      "body": "- feat(qzone): add QZone API to the native web interface\n- feat(harness): register QQ and QZone tools for the Harness AI\n- fix(universal): no empty first line in quoted replies with paragraphs\n- feat(harness): expose 37 more QQ and QZone tools to the Harness AI\n- fix(harness): let anyone read group notices\n- fix(harness): read group info without approval, in the chat's own group\n- feat: add qq_forward_send, a forwarded-messages tool for the Harness AI"
+    },
+    {
+      "version": "1.1.9",
+      "date": "2026-12-11",
+      "body": "- fix(dispatcher): fall back to alt_str1 for nudge action text\n- perf(native): cache startup CRC checks and log load stage timings"
+    },
+    {
+      "version": "1.1.8",
+      "date": "2026-12-11",
+      "body": "## What's Changed\n* chore: point repository references at linyuchen by @linyuchen in https://github.com/linyuchen/lucky-lillia-plugin-ntqq-protocol/pull/4\n\n## New Contributors\n* @linyuchen made their first contribution in https://github.com/linyuchen/lucky-lillia-plugin-ntqq-protocol/pull/4\n\n**Full Changelog**: https://github.com/linyuchen/lucky-lillia-plugin-ntqq-protocol/compare/v1.1.7...v1.1.8"
+    },
+    {
+      "version": "1.1.7",
+      "date": "2026-12-08",
+      "body": "- feat(android): add android-arm64 pure-protocol support and release 1.1.7"
+    },
+    {
+      "version": "1.1.6",
+      "date": "2026-12-05",
+      "body": "- feat(watch): align Watch 9.0.5 protocol, native O3/QIMEI/TLV544, and 7-platform bundle"
+    },
+    {
+      "version": "1.1.5",
+      "date": "2026-12-05",
+      "body": "- fix(send): clean up temporary media files created by SendElement"
+    },
+    {
+      "version": "1.1.4",
+      "date": "2026-12-04",
+      "body": "- fix(native): restore missing cache artifacts\n- fix(media): recreate missing temporary directories\n- fix(ffmpeg): retain active bridge bindings\n- fix(database): pin compatible sql-utils version"
+    },
+    {
+      "version": "1.1.3",
+      "date": "2026-12-02",
+      "body": "- feat(satori): decode received files as <file> elements\n- fix(native): update protected Linux bundles and isolate PMHQ preloading"
+    },
+    {
+      "version": "1.1.2",
+      "date": "2026-12-01",
+      "body": "- refactor: use standard npm metadata for native platform dependencies"
     }
   ],
   "@luckylillia-dev/plugin-ntqq-offline-email": [
@@ -81,6 +256,21 @@
       "version": "1.1.0",
       "date": "2026-12-14",
       "body": "- feat: support OneBot 11 and Milky disconnect email notifications (v1.1.0)"
+    },
+    {
+      "version": "1.0.2",
+      "date": "2026-12-03",
+      "body": "- feat: restyle notification emails and show the setup guide in a dialog"
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-11-21",
+      "body": "- release: 1.0.1 under the @luckylillia-dev scope"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-11-17",
+      "body": "Release v1.0.0"
     }
   ],
   "@luckylillia-dev/plugin-onebot11": [
@@ -88,6 +278,46 @@
       "version": "1.3.1",
       "date": "2026-12-21",
       "body": "- feat: add custom SVG plugin icon\n- fix: avoid regex stack overflow on large base64 logs and support cordis rc.15 (v1.3.1)"
+    },
+    {
+      "version": "1.3.0",
+      "date": "2026-12-14",
+      "body": "- feat: emit WS/SSE connection status events and redact base64 in logs (v1.3.0)"
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-12-06",
+      "body": "- feat(onebot): add extension APIs and harden transport lifecycle"
+    },
+    {
+      "version": "1.1.1",
+      "date": "2026-12-05",
+      "body": "- build: externalize all NTQQ public API subpaths\n- release: 1.1.1"
+    },
+    {
+      "version": "1.1.0",
+      "date": "2026-12-01",
+      "body": "- feat(onebot): own protocol actions and release 1.1.0 for NTQQ 1.1.2"
+    },
+    {
+      "version": "1.0.4",
+      "date": "2026-11-28",
+      "body": "- feat: declare launch flags and environment variables for the connections\n- refactor: declare launch settings in llbot.launch"
+    },
+    {
+      "version": "1.0.3",
+      "date": "2026-11-21",
+      "body": "- release: 1.0.3"
+    },
+    {
+      "version": "1.0.2",
+      "date": "2026-11-21",
+      "body": "- release: 1.0.2 under the @luckylillia-dev scope"
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-11-17",
+      "body": "Release v1.0.1"
     }
   ],
   "@luckylillia-dev/plugin-poke-back": [
@@ -109,6 +339,11 @@
       "version": "1.2.1",
       "date": "2026-11-23",
       "body": "- chore: add author field and release 1.2.1"
+    },
+    {
+      "version": "1.2.0",
+      "date": "2026-11-21",
+      "body": "feat: repeat-mute plugin 1.2.0 under the @luckylillia-dev scope\n\nMute some of the members who keep repeating a message in a QQ group, on NTQQ\nand the official bot. Publish it from GitHub Actions with npm trusted\npublishing."
     }
   ],
   "@luckylillia-dev/plugin-satori-onebot11": [
@@ -123,6 +358,11 @@
       "version": "1.0.1",
       "date": "2026-12-14",
       "body": "- feat: allow customizing or silencing cooldown reply message (v1.0.1)"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-08",
+      "body": "v1.0.0"
     }
   ],
   "@luckylillia-dev/plugin-stickers": [
@@ -137,6 +377,11 @@
       "version": "0.1.1",
       "date": "2026-11-24",
       "body": "- feat: add sidebar settings page and connection test"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-11-21",
+      "body": "release: 0.1.0 under the @luckylillia-dev scope\n\nRename the package to @luckylillia-dev/plugin-telegram-protocol and publish it\nfrom GitHub Actions with npm trusted publishing."
     }
   ],
   "@luckylillia-dev/plugin-theme-liuguang": [
@@ -144,6 +389,16 @@
       "version": "1.0.6",
       "date": "2026-12-04",
       "body": "- release: 1.0.6"
+    },
+    {
+      "version": "1.0.5",
+      "date": "2026-11-21",
+      "body": "- release: 1.0.5"
+    },
+    {
+      "version": "1.0.4",
+      "date": "2026-11-21",
+      "body": "release: 1.0.4 under the @luckylillia-dev scope\n\nRename the package to @luckylillia-dev/plugin-theme-liuguang, add its\nrepository URL and publish it from GitHub Actions with npm trusted publishing."
     }
   ],
   "@luckylillia-dev/plugin-theme-paper": [
@@ -151,6 +406,11 @@
       "version": "1.0.1",
       "date": "2026-11-21",
       "body": "- release: 1.0.1"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-11-21",
+      "body": "release: 1.0.0 under the @luckylillia-dev scope\n\nRename the package to @luckylillia-dev/plugin-theme-paper, add its repository\nURL and publish it from GitHub Actions with npm trusted publishing."
     }
   ],
   "@luckylillia-dev/plugin-webqq-official": [
@@ -158,6 +418,11 @@
       "version": "1.0.1",
       "date": "2026-12-08",
       "body": "- feat(webqq-official): optimize mobile layout, touch menus, auto-hide scrollbars, and enter-to-send"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-12-07",
+      "body": "feat: initial release of WebQQ Official Bot Edition plugin"
     }
   ],
   "llbot-plugin-subx": [
@@ -165,6 +430,31 @@
       "version": "0.2.3",
       "date": "2026-12-10",
       "body": "- fix(renderer): add Bilibili CDN preview fallback for oversized long images and failure logging (v0.2.3)"
+    },
+    {
+      "version": "0.2.2",
+      "date": "2026-12-08",
+      "body": "- docs: refresh README for v0.2.1 features and WebUI guide\n- docs: mention SubX-bot origin in README\n- fix(subscription): resolve full Bilibili detail cards and enrich authors for subscription feeds (v0.2.2)"
+    },
+    {
+      "version": "0.2.1",
+      "date": "2026-12-07",
+      "body": "- fix(renderer): align decoration card serial number with reference layout (v0.2.1)"
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-07",
+      "body": "- feat: full bili-qq-bot parity, native WebUI, media download, and font fallback (v0.2.0)"
+    },
+    {
+      "version": "0.1.1",
+      "date": "2026-12-04",
+      "body": "- feat(renderer): download and cache NotoSansSC fonts on demand (v0.1.1)"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-03",
+      "body": "**Full Changelog**: https://github.com/UnsplashZ/llbot-plugin-subx/commits/v0.1.0"
     }
   ],
   "luckylillia-plugin-remote-deploy": [
@@ -172,6 +462,11 @@
       "version": "0.1.1",
       "date": "2026-12-16",
       "body": "新增可选的公网 HTTPS 访问，默认关闭。可在「远程部署」中设置独立端口、核对证书指纹和关闭公网访问。代理使用 Node.js，保留原有 SSH 隧道。移除插件的「开发中」标记，精简使用说明。\n\n开启前请先设置面板强密码，仅向可信 IP 放行 HTTPS 端口。登录前请核对 SHA-256 证书指纹。断开 SSH 后公网服务仍会运行。"
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-12-15",
+      "body": "通过 SSH 部署和更新 Linux x64 / ARM64 上的 LLBot CLI，查看服务器资源并转发原版 WebUI。首次连接请核对主机指纹，部署后请立即打开面板自行设置密码。"
     }
   ]
 }

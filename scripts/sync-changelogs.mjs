@@ -1,7 +1,9 @@
 import { pathToFileURL } from 'node:url';
 import { fetchJson, fetchPackage, readCatalog } from './catalog.mjs';
-import { readChangelogs, resolvePluginChangelogs, writeChangelogs } from './changelog.mjs';
+import { mergeVersionEntries, readChangelogs, resolvePluginChangelogs, writeChangelogs } from './changelog.mjs';
 import { downloadTarFiles } from './review.mjs';
+
+const resolveMerged = (existing, resolved) => mergeVersionEntries(existing, resolved);
 
 const CNB_REGISTRY = 'https://npm.cnb.cool/luckylillia/i/-/packages';
 
@@ -24,6 +26,7 @@ export async function syncChangelogs({
   root = process.cwd(),
   fetchImpl = globalThis.fetch,
   token = process.env.GITHUB_TOKEN,
+  backfill = false,
   log = console.log,
 } = {}) {
   const { plugins } = await readCatalog(root);
@@ -32,7 +35,7 @@ export async function syncChangelogs({
 
   for (const plugin of plugins) {
     const existing = current[plugin.name] ?? [];
-    if (existing.some(entry => entry.version === plugin.version)) {
+    if (!backfill && existing.some(entry => entry.version === plugin.version)) {
       next[plugin.name] = existing;
       continue;
     }
@@ -44,11 +47,12 @@ export async function syncChangelogs({
         repository: plugin.repository,
         manifest,
       },
-      { existing, loadTarFiles: downloadTarFiles, fetchImpl, token },
+      { existing: backfill ? [] : existing, loadTarFiles: downloadTarFiles, fetchImpl, token },
     );
-    if (resolved.length) {
-      next[plugin.name] = resolved;
-      log(`[sync-changelogs] ${plugin.name}@${plugin.version}: ${resolved.length} version(s)`);
+    const merged = backfill ? resolveMerged(existing, resolved) : resolved;
+    if (merged.length) {
+      next[plugin.name] = merged;
+      log(`[sync-changelogs] ${plugin.name}@${plugin.version}: ${merged.length} version(s)`);
     } else {
       log(`[sync-changelogs] ${plugin.name}@${plugin.version}: (none)`);
     }
@@ -58,7 +62,7 @@ export async function syncChangelogs({
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  syncChangelogs().catch(error => {
+  syncChangelogs({ backfill: process.argv.includes('--backfill') }).catch(error => {
     console.error(error.message);
     process.exitCode = 1;
   });

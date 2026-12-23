@@ -158,7 +158,7 @@ const BOILERPLATE_COMMIT = /^(?:v?\d+\.\d+\.\d+|(?:chore|ci|test|build)(?:\([^)]
  * 2. CHANGELOG.md committed in the GitHub repo at tag `v<version>` or `<version>`
  * 3. Commit list from GitHub compare (`<prevTag>...<tag>`), or annotated tag / tagged commit message for initial tags
  */
-export async function fetchGitHubTagChangelog(repository, version, { previousVersion, fetchImpl = globalThis.fetch, token } = {}) {
+export async function fetchGitHubTagChangelog(repository, version, { previousVersion, previousTag, fetchImpl = globalThis.fetch, token } = {}) {
   if (!repository || !isVersion(version)) return [];
   let canonical;
   try { canonical = normalizeRepository(repository); } catch { return []; }
@@ -213,7 +213,7 @@ export async function fetchGitHubTagChangelog(repository, version, { previousVer
 
   // 3. Compare range against previous tag when available
   let headTag = compareHint?.head;
-  let baseTag = compareHint?.base ?? (previousVersion ? `v${previousVersion}` : undefined);
+  let baseTag = compareHint?.base ?? previousTag ?? (previousVersion ? `v${previousVersion}` : undefined);
   if (!headTag) {
     for (const tag of candidateTags) {
       const ref = await getOptional(`/git/ref/tags/${encodeURIComponent(tag)}`);
@@ -302,10 +302,47 @@ export function mergeVersionEntries(existing = [], incoming = []) {
     .slice(0, MAX_CHANGELOG_ENTRIES);
 }
 
+function parseTagSemver(tagName) {
+  if (typeof tagName !== 'string') return null;
+  const cleaned = tagName.trim().replace(/^[vV]/, '');
+  return isVersion(cleaned) ? cleaned : null;
+}
+
+async function listGitHubSemverTags(repository, { fetchImpl = globalThis.fetch, token } = {}) {
+  if (!repository) return [];
+  let canonical;
+  try { canonical = normalizeRepository(repository); } catch { return []; }
+  const [owner, repo] = canonical.slice('https://github.com/'.length).split('/');
+  const headers = {
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+  };
+  try {
+    const raw = await fetchJson(`https://api.github.com/repos/${owner}/${repo}/tags?per_page=30`, {
+      fetchImpl,
+      headers,
+      maxBytes: 2 * 1024 * 1024,
+      timeoutMs: 15_000,
+    });
+    if (!Array.isArray(raw)) return [];
+    const byVersion = new Map();
+    for (const item of raw) {
+      const ver = parseTagSemver(item?.name);
+      if (ver && !byVersion.has(ver)) {
+        byVersion.set(ver, { version: ver, tag: item.name });
+      }
+    }
+    return [...byVersion.values()].sort((a, b) => compareSemver(b.version, a.version));
+  } catch {
+    return [];
+  }
+}
+
 /**
  * Resolve changelog entries for a plugin release:
  * 1. Prefer `CHANGELOG.md` extracted from the npm tarball (`tarChangelog` or `loadTarFiles`)
- * 2. Fall back to the GitHub tag (`v<version>` / `<version>`) when `CHANGELOG.md` has no entry for `version`
+ * 2. Fall back to GitHub tags/Releases (`<= version`, collecting intermediate versions missed since `existing`)
  */
 export async function resolvePluginChangelogs(
   { version, previousVersion, repository, manifest, tarChangelog },
@@ -325,7 +362,33 @@ export async function resolvePluginChangelogs(
     return mergeVersionEntries(existing, fromTar);
   }
 
-  const fromGitHub = await fetchGitHubTagChangelog(repository, version, { previousVersion, fetchImpl, token });
+  const existingSorted = mergeVersionEntries([], existing);
+  const highestExisting = existingSorted[0]?.version;
+  const allTags = await listGitHubSemverTags(repository, { fetchImpl, token });
+  const eligible = allTags.filter(item => compareSemver(item.version, version) <= 0);
+  const targets = eligible
+    .filter(item => !highestExisting || compareSemver(item.version, highestExisting) > 0)
+    .slice(0, MAX_CHANGELOG_ENTRIES);
+
+  const fromGitHub = [];
+  if (targets.length > 0) {
+    for (const target of targets) {
+      const idx = eligible.findIndex(item => item.version === target.version);
+      const prevTag = idx >= 0 ? eligible[idx + 1]?.tag : undefined;
+      const entries = await fetchGitHubTagChangelog(repository, target.version, {
+        previousTag: prevTag,
+        previousVersion: idx >= 0 ? eligible[idx + 1]?.version : previousVersion,
+        fetchImpl,
+        token,
+      });
+      fromGitHub.push(...entries);
+      // If repo root CHANGELOG.md returned multiple historical versions already, stop early
+      if (entries.length > 1) break;
+    }
+  } else {
+    fromGitHub.push(...await fetchGitHubTagChangelog(repository, version, { previousVersion, fetchImpl, token }));
+  }
+
   return mergeVersionEntries(existing, [...fromTar, ...fromGitHub]);
 }
 

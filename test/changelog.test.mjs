@@ -151,3 +151,39 @@ test('目录哈希感知 changelogs 变更，下架插件时自动清理其 chan
     ],
   });
 });
+
+test('GitHub 回退按多版本 SemVer 补齐历史与跨版本更新日志（排除高于审批版本与已收录版本）', async () => {
+  const resolved = await resolvePluginChangelogs(
+    {
+      name: '@demo/multi',
+      version: '1.3.0',
+      repository: 'https://github.com/demo/multi',
+      tarChangelog: [],
+    },
+    {
+      existing: [{ version: '1.0.0', date: '2026-12-01', body: '- v1.0.0 init' }],
+      fetchImpl: async url => {
+        if (url === 'https://api.github.com/repos/demo/multi/tags?per_page=30') {
+          return Response.json([
+            { name: 'v1.4.0' },
+            { name: 'v1.3.0' },
+            { name: 'v1.2.0' },
+            { name: 'v1.0.0' },
+          ]);
+        }
+        if (url === 'https://api.github.com/repos/demo/multi/releases/tags/v1.3.0') {
+          return Response.json({ draft: false, published_at: '2026-12-20T00:00:00Z', body: '### 新增\n- 支持 **Markdown** 渲染' });
+        }
+        if (url === 'https://api.github.com/repos/demo/multi/releases/tags/v1.2.0') {
+          return Response.json({ draft: false, published_at: '2026-12-10T00:00:00Z', body: '- 修复多版本升级提示' });
+        }
+        return new Response('{}', { status: 404 });
+      },
+    },
+  );
+  assert.deepEqual(resolved, [
+    { version: '1.3.0', date: '2026-12-20', body: '### 新增\n- 支持 **Markdown** 渲染' },
+    { version: '1.2.0', date: '2026-12-10', body: '- 修复多版本升级提示' },
+    { version: '1.0.0', date: '2026-12-01', body: '- v1.0.0 init' },
+  ]);
+});
