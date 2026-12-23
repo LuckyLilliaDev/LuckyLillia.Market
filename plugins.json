@@ -135,12 +135,12 @@
   },
   {
     "github": {
-      "tag": "v1.3.0",
-      "asset": "luckylillia-dev-plugin-nt-protocol-1.3.0.tgz",
-      "integrity": "sha512-qTPi7nkLKCciW1s9JUwqXsCsn1VaBoTu20VXqu662+sWCP8pzGrJfRPXbay7cSO1M/HMs8dDYBKfL8hLizkEbw=="
+      "tag": "v1.3.1",
+      "asset": "luckylillia-dev-plugin-nt-protocol-1.3.1.tgz",
+      "integrity": "sha512-I5zniE5RVTcoEnmzAf4B0bmonNCICHaiEU0TrQC9RXs3Ayqen8WEVa++HPYOe5m8oM4QLoAW7L0PzHsdxSPEMw=="
     },
     "name": "@luckylillia-dev/plugin-nt-protocol",
-    "version": "1.3.0",
+    "version": "1.3.1",
     "category": "protocol",
     "title": "NTQQ 协议",
     "description": "扫码、快速登录或桥接官方 QQ 客户端，为 OneBot、Milky、Satori 和 WebQQ 提供 NTQQ 账号服务",

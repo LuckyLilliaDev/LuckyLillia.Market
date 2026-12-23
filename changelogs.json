@@ -206,6 +206,11 @@
   ],
   "@luckylillia-dev/plugin-nt-protocol": [
     {
+      "version": "1.3.1",
+      "date": "2026-12-23",
+      "body": "- 更新全平台生产环境原生模块（Windows / macOS / Linux glibc & musl / Android）\n- 修复相同 authToken 重复调用 `setAuthToken` 导致签名请求中断的问题，以及在线状态同 token 重复初始化问题\n- 恢复持久化会话时自动同步绑定原生签名客户端 UIN，避免扫码初始化后快速登录 UIN 错配\n- 更新包作者信息"
+    },
+    {
       "version": "1.3.0",
       "date": "2026-12-21",
       "body": "- fix(logger): guard defaultFormatters for cordis 4.0.0-rc.15 compatibility\n- feat: expand universal forward/notice events and migrate to Cordis 4 SDK"
@@ -249,11 +254,6 @@
       "version": "1.1.3",
       "date": "2026-12-02",
       "body": "- feat(satori): decode received files as <file> elements\n- fix(native): update protected Linux bundles and isolate PMHQ preloading"
-    },
-    {
-      "version": "1.1.2",
-      "date": "2026-12-01",
-      "body": "- refactor: use standard npm metadata for native platform dependencies"
     }
   ],
   "@luckylillia-dev/plugin-ntqq-offline-email": [
