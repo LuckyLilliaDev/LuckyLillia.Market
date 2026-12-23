@@ -13,11 +13,13 @@
   },
   "files": [
     "plugins.json",
+    "changelogs.json",
     "schemas/",
     "README.md"
   ],
   "exports": {
     "./plugins.json": "./plugins.json",
+    "./changelogs.json": "./changelogs.json",
     "./package.json": "./package.json"
   },
   "publishConfig": {
@@ -30,6 +32,7 @@
     "validate:remote": "node scripts/validate.mjs --remote",
     "register": "node scripts/register-issue.mjs",
     "scan:versions": "node scripts/scan-versions.mjs",
+    "sync:changelogs": "node scripts/sync-changelogs.mjs",
     "prepare:release": "node scripts/prepare-release.mjs",
     "prepublishOnly": "npm run validate"
   },

@@ -2,7 +2,7 @@ name: Publish market catalog
 on:
   push:
     branches: [main]
-    paths: [plugins.json]
+    paths: [plugins.json, changelogs.json]
   workflow_dispatch:
 permissions:
   contents: read

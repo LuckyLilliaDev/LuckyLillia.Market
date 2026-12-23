@@ -1,7 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { isCategory, isImagePath, isImageSource, isPackageName, isVersion, PLUGIN_CATEGORIES, preserveImageBlanks, resolvePlugin } from './catalog.mjs';
-import { reviewPackage } from './review.mjs';
+import { downloadTarFiles, reviewPackage } from './review.mjs';
+import { resolvePluginChangelogs } from './changelog.mjs';
 import { registrationBody, reviewSummary, runUrl } from './pr-description.mjs';
 import { GitHub, literal, same, sortPlugins, saveReport } from './github.mjs';
 
@@ -84,7 +85,7 @@ export function maintainerAssessment(login) {
  * `approvedBy`: the maintainer who approved it with `/approve`, which takes the place of the AI review. The npm
  * metadata, icon and screenshots are checked all the same.
  */
-export async function prepareRegistration(name, catalog, { category, icon, screenshots, previousVersion, approvedBy, resolve = resolvePlugin, review = reviewPackage } = {}) {
+export async function prepareRegistration(name, catalog, { category, icon, screenshots, previousVersion, approvedBy, resolve = resolvePlugin, review = reviewPackage, resolveChangelog } = {}) {
   if (category !== undefined && !isCategory(category)) throw new Error('请选择有效的插件分类。');
   const registered = catalog.plugins.find(plugin => plugin.name === name);
   if (registered) return { duplicate: true, version: registered.version };
@@ -96,13 +97,20 @@ export async function prepareRegistration(name, catalog, { category, icon, scree
   if (screenshots !== undefined && !same(screenshots, publishedScreenshots)) throw new Error('Issue 中的 screenshots 与所检查 npm 版本的 package.json.llbot.screenshots 不一致，请按相同顺序每行填写一个图片路径（对象项填写 src），或留空自动读取。');
   const assessment = approvedBy ? maintainerAssessment(approvedBy) : await review(resolved.manifest);
   if (!assessment.approved) return { ...resolved, plugin, assessment, accepted: false };
+  const changelogFn = resolveChangelog ?? (review === reviewPackage
+    ? item => resolvePluginChangelogs(item, { loadTarFiles: downloadTarFiles, token: process.env.GITHUB_TOKEN })
+    : null);
+  const changelog = changelogFn
+    ? await changelogFn({ name, version: resolved.version, repository: plugin.repository, manifest: resolved.manifest, tarChangelog: assessment.changelog })
+    : undefined;
   return {
     ...resolved, plugin, assessment, accepted: true,
+    ...(changelog?.length ? { changelog } : {}),
     plugins: sortPlugins([...catalog.plugins, plugin]),
   };
 }
 
-export async function registerIssue({ github = new GitHub(), issue, checkVersion = false, approvedBy, resolve = resolvePlugin, review, env = process.env, save = saveReport, log = console.log } = {}) {
+export async function registerIssue({ github = new GitHub(), issue, checkVersion = false, approvedBy, resolve = resolvePlugin, review, resolveChangelog, env = process.env, save = saveReport, log = console.log } = {}) {
   if (!isRegistrationIssue(issue)) return;
   let name, version, previousVersion;
   const url = runUrl(env);
@@ -126,7 +134,7 @@ export async function registerIssue({ github = new GitHub(), issue, checkVersion
       }
     }
     const result = await prepareRegistration(name, catalog, {
-      category, icon, screenshots, previousVersion, approvedBy, review,
+      category, icon, screenshots, previousVersion, approvedBy, review, resolveChangelog,
       resolve: async requestedName => {
         const resolved = await resolve(requestedName);
         version = resolved.version;
@@ -171,8 +179,17 @@ export async function registerIssue({ github = new GitHub(), issue, checkVersion
     if (category === undefined && previousPlugin?.category !== undefined) result.plugin.category = previousPlugin.category;
     result.plugins = result.plugins.map(plugin => plugin.name === name ? result.plugin : plugin);
     let sha = branchCatalog?.sha;
-    if (!branchCatalog || !same(sortPlugins(branchCatalog.plugins), result.plugins)) {
-      sha = await github.commitCatalog(branch, branchCatalog ?? catalog, result.plugins, `Register ${name}`, existing?.object.sha ?? catalog.sha);
+    let nextChangelogs;
+    if (result.changelog?.length && typeof github.changelogs === 'function') {
+      try {
+        const baseChangelogs = await github.changelogs((branchCatalog ?? catalog).sha);
+        nextChangelogs = { ...baseChangelogs, [name]: result.changelog };
+      } catch {
+        nextChangelogs = undefined;
+      }
+    }
+    if (!branchCatalog || !same(sortPlugins(branchCatalog.plugins), result.plugins) || nextChangelogs) {
+      sha = await github.commitCatalog(branch, branchCatalog ?? catalog, result.plugins, `Register ${name}`, existing?.object.sha ?? catalog.sha, nextChangelogs);
     }
     const [owner] = github.repository.split('/');
     const pulls = await github.list(`/pulls?state=open&head=${encodeURIComponent(`${owner}:${branch}`)}`);

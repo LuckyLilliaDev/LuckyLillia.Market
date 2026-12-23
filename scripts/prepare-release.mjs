@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { fetchJson, readCatalog } from './catalog.mjs';
+import { readChangelogs, sortChangelogs } from './changelog.mjs';
 import { output, pretty } from './github.mjs';
 
 export function canonical(value) {
@@ -10,14 +11,17 @@ export function canonical(value) {
   return value;
 }
 
-export function catalogHash(plugins) {
-  return createHash('sha256').update(JSON.stringify(canonical({
+export function catalogHash(plugins, changelogs) {
+  const normalizedChangelogs = changelogs ? sortChangelogs(changelogs, plugins) : {};
+  const payload = {
     plugins: [...plugins].sort((a, b) => a.name.localeCompare(b.name, 'en')),
-  }))).digest('hex');
+    ...(Object.keys(normalizedChangelogs).length ? { changelogs: normalizedChangelogs } : {}),
+  };
+  return createHash('sha256').update(JSON.stringify(canonical(payload))).digest('hex');
 }
 
 export function releasePlan(pkg, catalog, latest) {
-  const hash = catalogHash(catalog.plugins);
+  const hash = catalogHash(catalog.plugins, catalog.changelogs);
   if (latest?.market?.catalogHash === hash) return { publish: false, version: latest.version, hash };
   if (!latest) return { publish: true, version: pkg.version, hash };
   const match = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.exec(latest.version);
@@ -30,6 +34,7 @@ export async function prepareRelease({ root = process.cwd(), fetchImpl = globalT
   const pkg = JSON.parse(await readFile(pkgPath, 'utf8'));
   if (pkg.name !== '@luckylillia-dev/market') throw new Error('市场目录包名不匹配');
   const catalog = await readCatalog(root);
+  catalog.changelogs = await readChangelogs(root, catalog.plugins);
   let latest;
   try { latest = await fetchJson(`https://registry.npmjs.org/${encodeURIComponent(pkg.name)}/latest`, { fetchImpl }); }
   catch (error) { if (error.code !== 'HTTP_404') throw error; }

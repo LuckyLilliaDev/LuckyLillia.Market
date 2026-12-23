@@ -1,0 +1,177 @@
+{
+  "@luckylillia-dev/plugin-aiimgdetector": [
+    {
+      "version": "1.1.1",
+      "date": "2026-12-05",
+      "body": "- fix(synthid): adapt to vZ4jac RPC protocol and response wrapper"
+    }
+  ],
+  "@luckylillia-dev/plugin-aiprovider": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-18",
+      "body": "- Revise README for clarity and updated instructions\n- feat: add Gemini, Anthropic, Responses API, and Harness tools support\n- feat: add custom SVG plugin icon\n- feat: track prompt cache token usage and release 1.2.0"
+    }
+  ],
+  "@luckylillia-dev/plugin-blipreview": [
+    {
+      "version": "1.1.3",
+      "date": "2026-11-24",
+      "body": "- fix: omit the summary line when B站 has no official summary\n- feat: detect missing or inactive AI provider in settings editor"
+    }
+  ],
+  "@luckylillia-dev/plugin-chat-recorder": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-18",
+      "body": "ci: add npm trusted publishing workflow and sync lockfile version"
+    }
+  ],
+  "@luckylillia-dev/plugin-deepseek-search": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-18",
+      "body": "feat: initialize @luckylillia-dev/plugin-deepseek-search plugin"
+    }
+  ],
+  "@luckylillia-dev/plugin-ffmpeg": [
+    {
+      "version": "1.1.5",
+      "date": "2026-12-08",
+      "body": "- feat: add libdav1d AV1 decoding and android-arm64 support, release 1.1.5"
+    }
+  ],
+  "@luckylillia-dev/plugin-github-preview": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-13",
+      "body": "Use published @luckylillia-dev/plugin-puppeteer devDependency"
+    }
+  ],
+  "@luckylillia-dev/plugin-harness": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-21",
+      "body": "- feat(tools): use the Bot core's tools registry, keep our own as a fallback\n- fix(toolchain): support @cordisjs/timer and add concise README\n- feat: migrate to core builtin:tools and SDK 1.3.0 (v1.1.0)"
+    }
+  ],
+  "@luckylillia-dev/plugin-mcp-server": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-18",
+      "body": "ci: publish to npm from GitHub Actions with trusted publishing\n\nSame workflow as the other LuckyLilliaDev plugins: a v<version> tag checks the\nrelease metadata, type-checks, tests, builds and packs, then publishes the\nverified tarball with provenance. package.json gains the repository URL the\nworkflow and npm provenance check against."
+    }
+  ],
+  "@luckylillia-dev/plugin-milky": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-14",
+      "body": "- feat: expose WS/SSE connection status and emit connection-change events (v1.1.0)"
+    }
+  ],
+  "@luckylillia-dev/plugin-nt-protocol": [
+    {
+      "version": "1.3.0",
+      "date": "2026-12-21",
+      "body": "- fix(logger): guard defaultFormatters for cordis 4.0.0-rc.15 compatibility\n- feat: expand universal forward/notice events and migrate to Cordis 4 SDK"
+    }
+  ],
+  "@luckylillia-dev/plugin-ntqq-offline-email": [
+    {
+      "version": "1.1.0",
+      "date": "2026-12-14",
+      "body": "- feat: support OneBot 11 and Milky disconnect email notifications (v1.1.0)"
+    }
+  ],
+  "@luckylillia-dev/plugin-onebot11": [
+    {
+      "version": "1.3.1",
+      "date": "2026-12-21",
+      "body": "- feat: add custom SVG plugin icon\n- fix: avoid regex stack overflow on large base64 logs and support cordis rc.15 (v1.3.1)"
+    }
+  ],
+  "@luckylillia-dev/plugin-poke-back": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-08",
+      "body": "v1.0.0"
+    }
+  ],
+  "@luckylillia-dev/plugin-puppeteer": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-12",
+      "body": "Add Puppeteer browser rendering service plugin"
+    }
+  ],
+  "@luckylillia-dev/plugin-repeat-mute": [
+    {
+      "version": "1.2.1",
+      "date": "2026-11-23",
+      "body": "- chore: add author field and release 1.2.1"
+    }
+  ],
+  "@luckylillia-dev/plugin-satori-onebot11": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-02",
+      "body": "Satori OneBot 11 extension 1.0.0"
+    }
+  ],
+  "@luckylillia-dev/plugin-special-title": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-14",
+      "body": "- feat: allow customizing or silencing cooldown reply message (v1.0.1)"
+    }
+  ],
+  "@luckylillia-dev/plugin-stickers": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-18",
+      "body": "ci: add npm trusted publishing workflow and sync lockfile version"
+    }
+  ],
+  "@luckylillia-dev/plugin-telegram-protocol": [
+    {
+      "version": "0.1.1",
+      "date": "2026-11-24",
+      "body": "- feat: add sidebar settings page and connection test"
+    }
+  ],
+  "@luckylillia-dev/plugin-theme-liuguang": [
+    {
+      "version": "1.0.6",
+      "date": "2026-12-04",
+      "body": "- release: 1.0.6"
+    }
+  ],
+  "@luckylillia-dev/plugin-theme-paper": [
+    {
+      "version": "1.0.1",
+      "date": "2026-11-21",
+      "body": "- release: 1.0.1"
+    }
+  ],
+  "@luckylillia-dev/plugin-webqq-official": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-08",
+      "body": "- feat(webqq-official): optimize mobile layout, touch menus, auto-hide scrollbars, and enter-to-send"
+    }
+  ],
+  "llbot-plugin-subx": [
+    {
+      "version": "0.2.3",
+      "date": "2026-12-10",
+      "body": "- fix(renderer): add Bilibili CDN preview fallback for oversized long images and failure logging (v0.2.3)"
+    }
+  ],
+  "luckylillia-plugin-remote-deploy": [
+    {
+      "version": "0.1.1",
+      "date": "2026-12-16",
+      "body": "新增可选的公网 HTTPS 访问，默认关闭。可在「远程部署」中设置独立端口、核对证书指纹和关闭公网访问。代理使用 Node.js，保留原有 SSH 隧道。移除插件的「开发中」标记，精简使用说明。\n\n开启前请先设置面板强密码，仅向可信 IP 放行 HTTPS 端口。登录前请核对 SHA-256 证书指纹。断开 SSH 后公网服务仍会运行。"
+    }
+  ]
+}

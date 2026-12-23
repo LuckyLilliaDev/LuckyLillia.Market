@@ -134,6 +134,11 @@
     "repository": "https://github.com/linyuchen/lucky-lillia-plugin-milky"
   },
   {
+    "github": {
+      "tag": "v1.3.0",
+      "asset": "luckylillia-dev-plugin-nt-protocol-1.3.0.tgz",
+      "integrity": "sha512-qTPi7nkLKCciW1s9JUwqXsCsn1VaBoTu20VXqu662+sWCP8pzGrJfRPXbay7cSO1M/HMs8dDYBKfL8hLizkEbw=="
+    },
     "name": "@luckylillia-dev/plugin-nt-protocol",
     "version": "1.3.0",
     "category": "protocol",

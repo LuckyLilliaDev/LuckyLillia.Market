@@ -2,6 +2,7 @@ import { appendFile, mkdir, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import { fetchJson, validateCatalog } from './catalog.mjs';
+import { sortChangelogs, validateChangelogs } from './changelog.mjs';
 
 export const pretty = value => JSON.stringify(value, null, 2) + '\n';
 export const stableKey = value => createHash('sha256').update(value).digest('hex').slice(0, 24);
@@ -61,6 +62,20 @@ export class GitHub {
     return JSON.parse(Buffer.from(data.content, 'base64').toString('utf8'));
   }
 
+  async optionalFile(path, ref) {
+    const data = await this.optional(`/contents/${path}?ref=${encodeURIComponent(ref)}`);
+    if (!data) return null;
+    if (data.type !== 'file' || data.encoding !== 'base64' || data.size > 4 * 1024 * 1024) throw new Error(`${path} 不是大小合适的 JSON 文件`);
+    return JSON.parse(Buffer.from(data.content, 'base64').toString('utf8'));
+  }
+
+  async changelogs(ref, plugins) {
+    const data = await this.optionalFile('changelogs.json', ref);
+    if (!data) return {};
+    validateChangelogs(data, plugins);
+    return data;
+  }
+
   async snapshot(branch) {
     const ref = await this.branch(branch);
     if (!ref) throw new Error(`找不到分支 ${branch}`);
@@ -72,11 +87,13 @@ export class GitHub {
     return { sha, tree: commit.tree.sha, plugins };
   }
 
-  async commitCatalog(branch, snapshot, plugins, message, parent = snapshot.sha) {
+  async commitCatalog(branch, snapshot, plugins, message, parent = snapshot.sha, changelogs = snapshot.changelogs) {
     validateCatalog(plugins);
     const files = {
       'plugins.json': sortPlugins(plugins),
+      ...(changelogs !== undefined ? { 'changelogs.json': sortChangelogs(changelogs, plugins) } : {}),
     };
+    if (files['changelogs.json']) validateChangelogs(files['changelogs.json'], plugins);
     const tree = await this.request('POST', '/git/trees', {
       base_tree: snapshot.tree,
       tree: Object.entries(files).map(([path, value]) => ({ path, mode: '100644', type: 'blob', content: pretty(value) })),

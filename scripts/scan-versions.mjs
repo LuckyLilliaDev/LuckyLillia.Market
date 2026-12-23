@@ -1,7 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { isPackageName, isVersion, preserveImageBlanks, resolvePlugin } from './catalog.mjs';
-import { reviewPackage } from './review.mjs';
+import { downloadTarFiles, reviewPackage } from './review.mjs';
+import { mergeVersionEntries, resolvePluginChangelogs, sortChangelogs } from './changelog.mjs';
 import { GitHub, output, same, saveReport, stableKey } from './github.mjs';
 import { delistedIssueBody, versionCommentBody, versionIssueBody } from './pr-description.mjs';
 
@@ -31,9 +32,12 @@ function versionIssueName(issue) {
   if (String(issue.body ?? '').split(/\r?\n/, 1)[0] === marker) return name;
 }
 
-export async function scanCatalog(catalog, { resolve = resolvePlugin, review = reviewPackage } = {}) {
+export async function scanCatalog(catalog, { resolve = resolvePlugin, review = reviewPackage, resolveChangelog } = {}) {
   const updates = [];
   const reports = [];
+  const changelogFn = resolveChangelog ?? (review === reviewPackage
+    ? item => resolvePluginChangelogs(item, { loadTarFiles: downloadTarFiles, token: process.env.GITHUB_TOKEN })
+    : null);
   for (const plugin of catalog.plugins) {
     // Maintainer-pinned GitHub releases are updated manually, never replaced by npm latest.
     if (plugin.github) continue;
@@ -44,7 +48,24 @@ export async function scanCatalog(catalog, { resolve = resolvePlugin, review = r
       if (version === plugin.version) continue;
       const assessment = await review(resolved.manifest);
       reports.push({ name: plugin.name, previous: plugin.version, version, assessment });
-      if (assessment.approved) updates.push({ ...resolved, previous: plugin.version, previousPlugin: plugin });
+      if (assessment.approved) {
+        const changelog = changelogFn
+          ? await changelogFn({
+              name: plugin.name,
+              version,
+              previousVersion: plugin.version,
+              repository: resolved.plugin.repository,
+              manifest: resolved.manifest,
+              tarChangelog: assessment.changelog,
+            })
+          : undefined;
+        updates.push({
+          ...resolved,
+          previous: plugin.version,
+          previousPlugin: plugin,
+          ...(changelog?.length ? { changelog } : {}),
+        });
+      }
     } catch (error) {
       if (DELIST_ERROR_CODES.has(error.code) && !error.retryable) {
         reports.push({
@@ -69,8 +90,9 @@ export async function scanCatalog(catalog, { resolve = resolvePlugin, review = r
 }
 
 // Rebase only unchanged entries. Never resurrect a removed plugin or overwrite a concurrent update.
-export function applyUpdates(catalog, updates) {
+export function applyUpdates(catalog, updates, changelogs) {
   const plugins = [...catalog.plugins];
+  const nextChangelogs = changelogs !== undefined ? structuredClone(changelogs) : undefined;
   let changed = false;
   for (const update of updates) {
     if (update.remove) {
@@ -78,6 +100,7 @@ export function applyUpdates(catalog, updates) {
       if (index < 0 || plugins[index].version !== update.previous) continue;
       if (update.previousPlugin && !same(plugins[index], update.previousPlugin)) continue;
       plugins.splice(index, 1);
+      if (nextChangelogs) delete nextChangelogs[update.name];
       changed = true;
       continue;
     }
@@ -90,12 +113,19 @@ export function applyUpdates(catalog, updates) {
     plugins[index] = preserveImageBlanks(update.plugin, previous);
     // A release cannot replace the category chosen during registration or by a maintainer.
     if (previous.category !== undefined) plugins[index].category = previous.category;
+    if (nextChangelogs && update.changelog?.length) {
+      nextChangelogs[update.plugin.name] = mergeVersionEntries(nextChangelogs[update.plugin.name] ?? [], update.changelog);
+    }
     changed = true;
   }
-  return { plugins, changed };
+  return {
+    plugins,
+    changed,
+    ...(nextChangelogs !== undefined ? { changelogs: sortChangelogs(nextChangelogs, plugins) } : {}),
+  };
 }
 
-export async function scanVersions({ github = new GitHub(), resolve, review, issue, env = process.env, save = saveReport, log = console.log } = {}) {
+export async function scanVersions({ github = new GitHub(), resolve, review, resolveChangelog, issue, env = process.env, save = saveReport, log = console.log } = {}) {
   const name = issue ? versionIssueName(issue) : undefined;
   if (issue && !name) return;
   await output('changed', 'false');
@@ -103,7 +133,7 @@ export async function scanVersions({ github = new GitHub(), resolve, review, iss
   const original = await github.snapshot(branch);
   const plugins = name ? original.plugins.filter(plugin => plugin.name === name) : original.plugins;
   if (name) log(`[market/versions] Issue #${issue.number}: 检查 ${name} 的 npm latest。`);
-  const { updates, reports } = await scanCatalog({ plugins }, { resolve, review });
+  const { updates, reports } = await scanCatalog({ plugins }, { resolve, review, resolveChangelog });
   const reason = name && !reports.length ? (plugins.length ? 'up_to_date' : 'not_registered') : undefined;
   await save('versions', {
     scannedAt: new Date().toISOString(), plugins: plugins.length, reports,
@@ -133,10 +163,14 @@ export async function scanVersions({ github = new GitHub(), resolve, review, iss
       : 'Update approved plugin versions';
   for (let attempt = 0; attempt < 3; attempt++) {
     const current = await github.snapshot(branch);
-    const next = applyUpdates(current, updates);
+    let baseChangelogs;
+    if (updates.some(u => u.changelog?.length || u.remove) && typeof github.changelogs === 'function') {
+      try { baseChangelogs = await github.changelogs(current.sha); } catch { baseChangelogs = undefined; }
+    }
+    const next = applyUpdates(current, updates, baseChangelogs);
     if (!next.changed) return finish({ changed: false, reports });
     try {
-      const sha = await github.commitCatalog(branch, current, next.plugins, commitMessage);
+      const sha = await github.commitCatalog(branch, current, next.plugins, commitMessage, current.sha, next.changelogs);
       await output('changed', 'true');
       await output('sha', sha);
       return finish({ changed: true, reports, sha });

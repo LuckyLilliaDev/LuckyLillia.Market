@@ -1,6 +1,7 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { posix } from 'node:path';
+import { extractChangelogFromTarFiles } from './changelog.mjs';
 
 export const MAX_DOWNLOAD_BYTES = 50 * 1024 * 1024;
 export const MAX_ARCHIVE_BYTES = 128 * 1024 * 1024;
@@ -384,6 +385,22 @@ function responseDetails(envelope) {
   };
 }
 
+export async function downloadTarFiles(manifest, { fetchImpl = globalThis.fetch } = {}) {
+  if (typeof manifest?.name !== 'string' || typeof manifest.version !== 'string') failed('缺少固定版本的 npm 包元数据。');
+  let url;
+  try { url = new URL(manifest.dist?.tarball); } catch { failed('npm 元数据缺少发布包下载地址。'); }
+  if (url.protocol !== 'https:' || !['registry.npmjs.org', 'npm.cnb.cool'].includes(url.hostname)
+    || url.port || url.username || url.password || url.search || url.hash) {
+    failed('只允许从受信任的 npm 源下载固定版本的发布包。');
+  }
+  const response = await fetchImpl(url.href, { redirect: 'error', signal: AbortSignal.timeout(30_000), headers: { accept: 'application/octet-stream' } });
+  if (!response.ok) failed(`npm 发布包下载失败（HTTP ${response.status}）。`);
+  const compressed = await boundedBody(response, MAX_DOWNLOAD_BYTES, 'npm 发布包');
+  verifyIntegrity(compressed, manifest.dist);
+  const archive = gunzipSync(compressed, { maxOutputLength: MAX_ARCHIVE_BYTES });
+  return parseTar(archive);
+}
+
 /** Static, version-pinned review. Never installs, extracts to disk, imports, or runs package code. */
 export async function reviewPackage(manifest, options = {}) {
   const coverage = { inspectedFiles: [], omittedFiles: [], totalFiles: 0, compressedBytes: 0, archiveBytes: 0, inputBytes: 0, complete: false, dependenciesReviewed: false };
@@ -436,6 +453,7 @@ export async function reviewPackage(manifest, options = {}) {
     }
     coverage.archiveBytes = archive.length;
     const files = parseTar(archive);
+    const tarChangelog = extractChangelogFromTarFiles(files, manifest);
     coverage.totalFiles = files.length;
     diagnostics.phase = 'source_collection';
     const input = collectSources(files, manifest, coverage);
@@ -494,6 +512,7 @@ export async function reviewPackage(manifest, options = {}) {
         failed(`AI 审查自动重试后仍因长度限制被截断（finish_reason=length，共 ${attempt} 次尝试，最后输出上限 ${maxOutputTokens} token），未取得完整结论。请在模型支持范围内提高 MARKET_AI_MAX_OUTPUT_TOKENS 或调整审查模型后重跑工作流。`);
       }
       const decision = parseDecision(envelope);
+      if (tarChangelog.length) decision.changelog = tarChangelog;
       coverage.complete = true;
       diagnostics.phase = 'complete';
       return finish(decision);
