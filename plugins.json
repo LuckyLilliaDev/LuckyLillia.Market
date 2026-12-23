@@ -66,7 +66,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-deepseek-search",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "category": "tool",
     "title": "DeepSeek 搜索",
     "description": "通过 DeepSeek Search API 向 Harness 提供 web_search 实时联网搜索工具",

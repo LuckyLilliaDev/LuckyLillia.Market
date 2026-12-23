@@ -109,6 +109,11 @@
   ],
   "@luckylillia-dev/plugin-deepseek-search": [
     {
+      "version": "1.0.1",
+      "date": "2026-12-23",
+      "body": "- 迁移至 `std:http` / `std:timer` 与 `@luckylillia-dev/plugin-sdk` 1.3.0\n- 精简插件 README 文档"
+    },
+    {
       "version": "1.0.0",
       "date": "2026-12-18",
       "body": "feat: initialize @luckylillia-dev/plugin-deepseek-search plugin"
