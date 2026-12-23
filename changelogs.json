@@ -65,6 +65,11 @@
   ],
   "@luckylillia-dev/plugin-blipreview": [
     {
+      "version": "1.2.0",
+      "date": "2026-12-23",
+      "body": "- 新增 Harness B站查询与预览工具\n- 修复 WebUI 窄屏下的文字换行与按钮排版问题\n- 迁移至 `std:http` / `std:timer` 与 `@luckylillia-dev/plugin-sdk` 1.3.0"
+    },
+    {
       "version": "1.1.3",
       "date": "2026-11-24",
       "body": "- fix: omit the summary line when B站 has no official summary\n- feat: detect missing or inactive AI provider in settings editor"
@@ -112,6 +117,11 @@
   ],
   "@luckylillia-dev/plugin-chat-recorder": [
     {
+      "version": "1.1.1",
+      "date": "2026-12-23",
+      "body": "- 重绘插件图标为柔和粉红档案本风格\n- 迁移至 `std:http` / `std:timer` 与 `@luckylillia-dev/plugin-sdk` 1.3.0\n- 精简插件 README 文档"
+    },
+    {
       "version": "1.1.0",
       "date": "2026-12-18",
       "body": "ci: add npm trusted publishing workflow and sync lockfile version"
@@ -130,6 +140,11 @@
     }
   ],
   "@luckylillia-dev/plugin-ffmpeg": [
+    {
+      "version": "1.2.0",
+      "date": "2026-12-23",
+      "body": "- 新增 Harness 音视频媒体处理工具\n- 新增自定义 SVG 插件图标"
+    },
     {
       "version": "1.1.5",
       "date": "2026-12-08",
@@ -175,6 +190,11 @@
   ],
   "@luckylillia-dev/plugin-harness": [
     {
+      "version": "1.1.1",
+      "date": "2026-12-23",
+      "body": "- 工具审批回复改为更直观的中文指令（`同意` / `拒绝` / `本会话放行`），单条待确认时可省略编号\n- 重构并精简聊天会话处理与工具命令过滤逻辑"
+    },
+    {
       "version": "1.1.0",
       "date": "2026-12-21",
       "body": "- feat(tools): use the Bot core's tools registry, keep our own as a fallback\n- fix(toolchain): support @cordisjs/timer and add concise README\n- feat: migrate to core builtin:tools and SDK 1.3.0 (v1.1.0)"
@@ -192,12 +212,22 @@
   ],
   "@luckylillia-dev/plugin-mcp-server": [
     {
+      "version": "0.1.1",
+      "date": "2026-12-23",
+      "body": "- 迁移至 `std:http` / `std:timer` 与 `@luckylillia-dev/plugin-sdk` 1.3.0\n- 精简插件 README 文档"
+    },
+    {
       "version": "0.1.0",
       "date": "2026-12-18",
       "body": "ci: publish to npm from GitHub Actions with trusted publishing\n\nSame workflow as the other LuckyLilliaDev plugins: a v<version> tag checks the\nrelease metadata, type-checks, tests, builds and packs, then publishes the\nverified tarball with provenance. package.json gains the repository URL the\nworkflow and npm provenance check against."
     }
   ],
   "@luckylillia-dev/plugin-milky": [
+    {
+      "version": "1.1.1",
+      "date": "2026-12-23",
+      "body": "- 新增自定义 SVG 插件图标\n- 更新包作者信息"
+    },
     {
       "version": "1.1.0",
       "date": "2026-12-14",
@@ -273,6 +303,11 @@
   ],
   "@luckylillia-dev/plugin-ntqq-offline-email": [
     {
+      "version": "1.2.0",
+      "date": "2026-12-23",
+      "body": "- 新增 Harness 主人邮件通知工具\n- 新增自定义 SVG 插件图标并更新作者信息\n- 精简插件 README 文档"
+    },
+    {
       "version": "1.1.0",
       "date": "2026-12-14",
       "body": "- feat: support OneBot 11 and Milky disconnect email notifications (v1.1.0)"
@@ -294,6 +329,11 @@
     }
   ],
   "@luckylillia-dev/plugin-onebot11": [
+    {
+      "version": "1.3.2",
+      "date": "2026-12-23",
+      "body": "- 更新包作者信息并补充 `CHANGELOG.md`"
+    },
     {
       "version": "1.3.1",
       "date": "2026-12-21",
@@ -354,6 +394,11 @@
   ],
   "@luckylillia-dev/plugin-puppeteer": [
     {
+      "version": "1.0.1",
+      "date": "2026-12-23",
+      "body": "- 新增自定义 SVG 插件图标\n- 迁移至 `std:http` / `std:timer` 与 `@luckylillia-dev/plugin-sdk` 1.3.0\n- 精简插件 README 文档"
+    },
+    {
       "version": "1.0.0",
       "date": "2026-12-12",
       "body": "Add Puppeteer browser rendering service plugin"
@@ -377,6 +422,11 @@
     }
   ],
   "@luckylillia-dev/plugin-satori-onebot11": [
+    {
+      "version": "1.0.1",
+      "date": "2026-12-23",
+      "body": "- 使用官方 Satori Logo 作为插件图标\n- 精简插件 README 并更新作者信息"
+    },
     {
       "version": "1.0.0",
       "date": "2026-12-02",
@@ -461,6 +511,58 @@
       "version": "1.0.0",
       "date": "2026-11-21",
       "body": "release: 1.0.0 under the @luckylillia-dev scope\n\nRename the package to @luckylillia-dev/plugin-theme-paper, add its repository\nURL and publish it from GitHub Actions with npm trusted publishing."
+    }
+  ],
+  "@luckylillia-dev/plugin-webqq": [
+    {
+      "version": "1.0.9",
+      "date": "2026-12-23",
+      "body": "- 新增图片 rkey 自动刷新与代理 Blob 回退缓存，合并 IndexedDB 缓存与服务端最新消息，避免过期 rkey 导致图片加载失败\n- 修复后端图片 URL 解析逻辑，优化移动端弹窗与侧边面板的响应式布局\n- 补充插件 README 与更新日志，并将包仓库地址迁移至 `linyuchen/lucky-lillia-plugin-webqq`"
+    },
+    {
+      "version": "1.0.8",
+      "date": "2026-12-08",
+      "body": "- 优化移动端界面布局与触控菜单交互\n- 新增滚动条自动隐藏效果\n- 支持回车键快捷发送消息"
+    },
+    {
+      "version": "1.0.7",
+      "date": "2026-12-06",
+      "body": "- 新增收藏表情面板页签\n- 支持拖拽图片直接发送\n- 支持消息「+1」快捷复读\n- 戳一戳菜单改为常驻显示"
+    },
+    {
+      "version": "1.0.6",
+      "date": "2026-12-05",
+      "body": "- 修复置顶最近会话同步问题，隐藏空白时间戳显示\n- 外置化 NTQQ 公共 API 导入并移除重复的 FFmpeg 桥接逻辑"
+    },
+    {
+      "version": "1.0.5",
+      "date": "2026-11-30",
+      "body": "- 支持渲染 QQ Markdown 消息并支持闪传文件下载\n- 支持渲染 Ark 分享卡片与频道帖子\n- 论坛卡片展示腾讯频道来源标识"
+    },
+    {
+      "version": "1.0.4",
+      "date": "2026-11-24",
+      "body": "- 修复多实例网关基础路径（base path）兼容问题\n- 支持渲染戳一戳提醒消息"
+    },
+    {
+      "version": "1.0.3",
+      "date": "2026-11-24",
+      "body": "- 内置 QQ 表情资源文件并通过 `/face` 路由提供访问"
+    },
+    {
+      "version": "1.0.2",
+      "date": "2026-11-24",
+      "body": "- 重绘 WebQQ 插件图标，增加地球网格背景"
+    },
+    {
+      "version": "1.0.1",
+      "date": "2026-11-22",
+      "body": "- 迁移包名为 `@luckylillia-dev/plugin-webqq`，依赖 `@luckylillia-dev/plugin-sdk` 与 `@luckylillia-dev/plugin-nt-protocol`\n- 更新插件图标并接入 GitHub Actions Trusted Publishing 自动发布"
+    },
+    {
+      "version": "1.0.0",
+      "date": "2026-11-17",
+      "body": "- 首次发布独立 WebQQ 插件，支持在 WebUI 中像 QQ 客户端一样收发 NTQQ 消息，查看好友、群聊、通知和群文件"
     }
   ],
   "@luckylillia-dev/plugin-webqq-official": [

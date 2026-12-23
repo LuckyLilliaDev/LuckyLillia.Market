@@ -265,6 +265,18 @@ function isImage(path, data) {
   return false;
 }
 
+function isFont(path, data) {
+  const extension = posix.extname(path).toLowerCase();
+  if (data.length < 4) return false;
+  const tag = data.subarray(0, 4).toString('ascii');
+  if (extension === '.otf') return tag === 'OTTO';
+  if (extension === '.ttf') return data.subarray(0, 4).equals(Buffer.from([0x00, 0x01, 0x00, 0x00])) || tag === 'true';
+  if (extension === '.ttc') return tag === 'ttcf';
+  if (extension === '.woff') return tag === 'wOFF';
+  if (extension === '.woff2') return tag === 'wOF2';
+  return false;
+}
+
 function entryPoints(manifest) {
   const paths = new Set();
   const visit = (value) => {
@@ -291,6 +303,7 @@ function collectSources(files, manifest, coverage) {
     if (!entries.has(path)) {
       let reason;
       if (isImage(path, data)) reason = '图片资源';
+      else if (isFont(path, data)) reason = '字体资源';
       else if (/\.map$/i.test(path)) reason = 'source map';
       else if (/\.(?:md|markdown|rst|txt)$/i.test(path) || /^(?:readme|license|licence|copying|notice|changelog|authors)(?:[.-].*)?$/i.test(posix.basename(path))) reason = '文档或许可证';
       if (reason) { coverage.omittedFiles.push({ file: path, reason }); continue; }
