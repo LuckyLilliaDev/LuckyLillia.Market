@@ -102,7 +102,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-harness",
-    "version": "1.1.1",
+    "version": "1.2.0",
     "category": "tool",
     "title": "Harness",
     "description": "幸运莉莉娅 Harness，让 AI 控制框架，可编写插件，调用工具",
@@ -203,7 +203,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-release-notifier",
-    "version": "1.0.2",
+    "version": "1.0.3",
     "category": "tool",
     "title": "更新播报",
     "description": "监控 LLBot 发布与插件市场的新增/更新，将更新日志渲染为卡片图片并附带链接推送到指定群聊。",
