@@ -346,7 +346,7 @@
   },
   {
     "name": "luckylillia-plugin-remote-deploy",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "category": "tool",
     "title": "远程部署",
     "description": "通过 SSH 在 Linux 上部署和更新 LLBot，查看服务器资源并通过 SSH 隧道访问原版 WebUI。",

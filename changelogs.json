@@ -638,6 +638,11 @@
   ],
   "luckylillia-plugin-remote-deploy": [
     {
+      "version": "0.1.2",
+      "date": "2026-12-24",
+      "body": "系统级 HTTPS 代理现支持 systemd 236–246，通过标准输入读取证书和私钥，保留原有文件权限。systemd 247 及以上继续使用 LoadCredential。\n\n开启公网访问时，插件会分别提示缺少 openssl、timeout 或 flock，方便定位问题。"
+    },
+    {
       "version": "0.1.1",
       "date": "2026-12-16",
       "body": "新增可选的公网 HTTPS 访问，默认关闭。可在「远程部署」中设置独立端口、核对证书指纹和关闭公网访问。代理使用 Node.js，保留原有 SSH 隧道。移除插件的「开发中」标记，精简使用说明。\n\n开启前请先设置面板强密码，仅向可信 IP 放行 HTTPS 端口。登录前请核对 SHA-256 证书指纹。断开 SSH 后公网服务仍会运行。"
