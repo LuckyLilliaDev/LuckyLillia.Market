@@ -202,6 +202,18 @@
     "icon": "assets/icon.svg"
   },
   {
+    "name": "@luckylillia-dev/plugin-release-notifier",
+    "version": "1.0.0",
+    "category": "tool",
+    "title": "更新播报",
+    "description": "监控 LLBot 发布与插件市场的新增/更新，将更新日志渲染为卡片图片并附带链接推送到指定群聊。",
+    "author": {
+      "name": "LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-release-notifier",
+    "icon": "assets/icon.svg"
+  },
+  {
     "name": "@luckylillia-dev/plugin-repeat-mute",
     "version": "1.2.2",
     "category": "chat",
