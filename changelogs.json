@@ -406,6 +406,11 @@
   ],
   "@luckylillia-dev/plugin-release-notifier": [
     {
+      "version": "1.0.2",
+      "date": "2026-12-24",
+      "body": "- 推送目标支持与插件过滤器相同的群聊下拉多选和搜索（自动带平台前缀，仍支持手动输入群号）"
+    },
+    {
       "version": "1.0.1",
       "date": "2026-12-24",
       "body": "- 移除多余的 `release-check` 和 `release-preview` 聊天指令，仅保留后台定时监控和 WebUI 推送测试按钮"
