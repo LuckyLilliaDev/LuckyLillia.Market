@@ -251,7 +251,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-stickers",
-    "version": "1.2.1",
+    "version": "1.2.2",
     "category": "chat",
     "title": "表情包库",
     "description": "可视化管理表情包图片/GIF，支持 WebUI 人工/AI 打标、批量上传与目录导入，并向 Harness 提供表情包检索、原生发送、自动重命名收录与修改/删除工具",
