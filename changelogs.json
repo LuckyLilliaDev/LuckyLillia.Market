@@ -421,6 +421,11 @@
   ],
   "@luckylillia-dev/plugin-qqbot-official-changelog": [
     {
+      "version": "1.1.0",
+      "date": "2026-12-25",
+      "body": "- 向 Harness 可选注册官方QQ机器人文档查询工具：支持全站目录与正文全文检索（`qqbot_docs_search`）、页面及章节 Markdown 阅读（`qqbot_docs_read`）和变更记录筛选查询（`qqbot_docs_changelog`）\n- 新增本地持久化文档索引缓存与 ETag 条件刷新，检测到官网变更记录更新时自动失效索引"
+    },
+    {
       "version": "1.0.0",
       "date": "2026-12-24",
       "body": "- 定时监控 QQ 官方机器人 API v2 变更记录页面，支持检测新增日期和已有日期内容修订\n- 通过 Puppeteer 将变更内容渲染成卡片图片，附带带锚点的直达文档链接推送到白名单群\n- 配置页支持群聊下拉多选和一键发送测试通知"

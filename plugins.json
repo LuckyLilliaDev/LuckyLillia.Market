@@ -203,10 +203,10 @@
   },
   {
     "name": "@luckylillia-dev/plugin-qqbot-official-changelog",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "category": "tool",
     "title": "官方QQ机器人更新播报",
-    "description": "定时检测官方QQ机器人 API v2 变更记录，有新增或修订时渲染为卡片图片并附带链接推送到指定群聊。",
+    "description": "定时检测官方QQ机器人 API v2 变更记录并推送卡片图片通知，同时向 Harness 提供官方文档全文检索、页面阅读与更新日志查询工具。",
     "author": {
       "name": "LuckyLilliaDev"
     },
