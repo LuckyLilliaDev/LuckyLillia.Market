@@ -202,6 +202,18 @@
     "icon": "assets/icon.svg"
   },
   {
+    "name": "@luckylillia-dev/plugin-qqbot-official-changelog",
+    "version": "1.0.0",
+    "category": "tool",
+    "title": "官方QQ机器人更新播报",
+    "description": "定时检测官方QQ机器人 API v2 变更记录，有新增或修订时渲染为卡片图片并附带链接推送到指定群聊。",
+    "author": {
+      "name": "LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-qqbot-official-changelog",
+    "icon": "assets/icon.svg"
+  },
+  {
     "name": "@luckylillia-dev/plugin-release-notifier",
     "version": "1.0.3",
     "category": "tool",

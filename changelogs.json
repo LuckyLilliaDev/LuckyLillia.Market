@@ -419,6 +419,13 @@
       "body": "Add Puppeteer browser rendering service plugin"
     }
   ],
+  "@luckylillia-dev/plugin-qqbot-official-changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-24",
+      "body": "- 定时监控 QQ 官方机器人 API v2 变更记录页面，支持检测新增日期和已有日期内容修订\n- 通过 Puppeteer 将变更内容渲染成卡片图片，附带带锚点的直达文档链接推送到白名单群\n- 配置页支持群聊下拉多选和一键发送测试通知"
+    }
+  ],
   "@luckylillia-dev/plugin-release-notifier": [
     {
       "version": "1.0.3",
