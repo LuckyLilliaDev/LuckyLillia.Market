@@ -665,6 +665,11 @@
   ],
   "luckylillia-plugin-remote-deploy": [
     {
+      "version": "0.1.3",
+      "date": "2026-12-25",
+      "body": "修复部分服务器的 OpenSSL 默认配置导致证书中出现重复 Basic Constraints、Edge 拒绝连接的问题。插件现在使用独立配置生成 HTTPS 服务器证书。\n\n已开启公网访问的用户请在更新插件后关闭并重新开启公网访问，生成新证书。自签名证书仍会触发信任提示，登录前请核对新的 SHA-256 指纹。"
+    },
+    {
       "version": "0.1.2",
       "date": "2026-12-24",
       "body": "系统级 HTTPS 代理现支持 systemd 236–246，通过标准输入读取证书和私钥，保留原有文件权限。systemd 247 及以上继续使用 LoadCredential。\n\n开启公网访问时，插件会分别提示缺少 openssl、timeout 或 flock，方便定位问题。"
