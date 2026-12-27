@@ -357,6 +357,18 @@
     "repository": "https://github.com/UnsplashZ/llbot-plugin-subx"
   },
   {
+    "name": "luckylillia-plugin-mcsqbot",
+    "version": "1.1.14",
+    "category": "chat",
+    "title": "MCSQBot",
+    "description": "Minecraft 群服互联、在线查询及白名单",
+    "author": {
+      "name": "halfkite",
+      "url": "https://github.com/halfkite"
+    },
+    "repository": "https://github.com/halfkite/MCSQBot"
+  },
+  {
     "name": "luckylillia-plugin-remote-deploy",
     "version": "0.1.3",
     "category": "tool",
