@@ -195,6 +195,11 @@
   ],
   "@luckylillia-dev/plugin-harness": [
     {
+      "version": "1.3.0",
+      "date": "2026-12-27",
+      "body": "- 群聊新增独立的被 @ 时回复概率（`atReplyProbability`）滑块，不再依赖开启无需 @ 主动发言\n- 新增全局群聊发言频次限制（`groupRateLimit`）开关，同时控制主动发言和被动 @ 回复的最小间隔与窗口最大次数，默认间隔为 0 秒\n- WebUI 设置页所有时间配置统一改为单个以秒为单位的数字输入框，并调整群聊触发卡片选项顺序"
+    },
+    {
       "version": "1.2.1",
       "date": "2026-12-27",
       "body": "- 群聊主动发言新增 @ 机器人也按概率随机回复子开关（`proactiveReply.includeAt`），开启后群内 @ 机器人不再必回，与普通群消息共用触发概率和冷却间隔（主人的停止、新会话与审批控制命令不受影响）"
@@ -271,6 +276,11 @@
   ],
   "@luckylillia-dev/plugin-nt-protocol": [
     {
+      "version": "1.3.2",
+      "date": "2026-12-27",
+      "body": "- 修复官方 QQ 机器人 Markdown 消息同时解析出服务端纯文本降级段导致正文重复的问题"
+    },
+    {
       "version": "1.3.1",
       "date": "2026-12-23",
       "body": "- 更新全平台生产环境原生模块（Windows / macOS / Linux glibc & musl / Android）\n- 修复相同 authToken 重复调用 `setAuthToken` 导致签名请求中断的问题，以及在线状态同 token 重复初始化问题\n- 恢复持久化会话时自动同步绑定原生签名客户端 UIN，避免扫码初始化后快速登录 UIN 错配\n- 更新包作者信息"
@@ -314,11 +324,6 @@
       "version": "1.1.4",
       "date": "2026-12-04",
       "body": "- fix(native): restore missing cache artifacts\n- fix(media): recreate missing temporary directories\n- fix(ffmpeg): retain active bridge bindings\n- fix(database): pin compatible sql-utils version"
-    },
-    {
-      "version": "1.1.3",
-      "date": "2026-12-02",
-      "body": "- feat(satori): decode received files as <file> elements\n- fix(native): update protected Linux bundles and isolate PMHQ preloading"
     }
   ],
   "@luckylillia-dev/plugin-ntqq-offline-email": [
@@ -574,6 +579,11 @@
   ],
   "@luckylillia-dev/plugin-webqq": [
     {
+      "version": "1.0.10",
+      "date": "2026-12-27",
+      "body": "- 修复 WebQQ 查看官方 QQ 机器人 Markdown 消息时正文重复显示两遍的问题，自动过滤服务端附带的纯文本降级段，并补齐会话列表摘要与插槽文本提取"
+    },
+    {
       "version": "1.0.9",
       "date": "2026-12-23",
       "body": "- 新增图片 rkey 自动刷新与代理 Blob 回退缓存，合并 IndexedDB 缓存与服务端最新消息，避免过期 rkey 导致图片加载失败\n- 修复后端图片 URL 解析逻辑，优化移动端弹窗与侧边面板的响应式布局\n- 补充插件 README 与更新日志，并将包仓库地址迁移至 `linyuchen/lucky-lillia-plugin-webqq`"
@@ -617,11 +627,6 @@
       "version": "1.0.1",
       "date": "2026-11-22",
       "body": "- 迁移包名为 `@luckylillia-dev/plugin-webqq`，依赖 `@luckylillia-dev/plugin-sdk` 与 `@luckylillia-dev/plugin-nt-protocol`\n- 更新插件图标并接入 GitHub Actions Trusted Publishing 自动发布"
-    },
-    {
-      "version": "1.0.0",
-      "date": "2026-11-17",
-      "body": "- 首次发布独立 WebQQ 插件，支持在 WebUI 中像 QQ 客户端一样收发 NTQQ 消息，查看好友、群聊、通知和群文件"
     }
   ],
   "@luckylillia-dev/plugin-webqq-official": [
