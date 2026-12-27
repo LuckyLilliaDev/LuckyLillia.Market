@@ -346,6 +346,18 @@
     "icon": "assets/icon.svg"
   },
   {
+    "name": "llbot-plugin-qq-channel",
+    "version": "0.1.1",
+    "category": "tool",
+    "title": "腾讯频道",
+    "description": "通过 Token 或官方 CLI 扫码授权管理腾讯频道：频道搜索/手动添加、发帖、评论、点赞、删帖、成员禁言/踢人、多版块绑定、操作记录和 LLM 工具。",
+    "author": {
+      "name": "简单么么熊",
+      "url": "https://github.com/1023286457"
+    },
+    "repository": "https://github.com/1023286457/lucky-lillia-plugin-qq-channel"
+  },
+  {
     "name": "llbot-plugin-subx",
     "version": "0.2.3",
     "category": "chat",
