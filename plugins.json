@@ -11,6 +11,18 @@
     "repository": "https://github.com/Cindifind/birdge-java"
   },
   {
+    "name": "@clansty/lucky-lillia-plugin-bilibili-notifier",
+    "version": "0.1.0",
+    "category": "tool",
+    "title": "B站推送通知",
+    "description": "监控 B 站 UP 主开播/下播与动态更新，支持自动点赞、转发过滤及 WebUI 可视化配置",
+    "author": {
+      "name": "Clansty",
+      "url": "https://github.com/clansty"
+    },
+    "repository": "https://github.com/clansty/lucky-lillia-plugin-bilibili-notifier"
+  },
+  {
     "name": "@luckylillia-dev/plugin-aiimgdetector",
     "version": "1.2.0",
     "category": "chat",

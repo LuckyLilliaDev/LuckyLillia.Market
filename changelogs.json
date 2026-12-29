@@ -1,4 +1,11 @@
 {
+  "@clansty/lucky-lillia-plugin-bilibili-notifier": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-29",
+      "body": "- 首次发布 LuckyLilliaBot B 站推送通知插件\n- 支持直播间 WebSocket 实时监听与定期状态复核（快照抑制、静默期、宽限期、标题/封面与下播时长通知）\n- 支持视频、图文、纯文字、专栏与转发动态推送，支持富文本、自动点赞、中奖转发过滤与合并转发降级\n- 提供完整 WebUI 可视化配置与状态管理页面，支持一键导入旧版 `cookies.json` 与 `.env` 映射配置\n- 提供 `/bnotifier_status` 与 `/bnotifier_parse` 指令（含别名 `b站状态`、`b站动态`）"
+    }
+  ],
   "@luckylillia-dev/plugin-aiimgdetector": [
     {
       "version": "1.2.0",
