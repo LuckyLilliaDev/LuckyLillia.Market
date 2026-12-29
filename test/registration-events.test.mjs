@@ -101,7 +101,7 @@ test('识别 /approve 指令：评论开头的 /approve，可带说明', () => {
 });
 
 test('检查通过后自动合并 PR、请求发布并关闭 Issue，无需维护者', async () => {
-  const f = fixture({ mergeable: true, assessment: { approved: true, status: 'approved', summary: '审查通过' } });
+  const f = fixture({ mergeable: true, assessment: { approved: true, status: 'approved', summary: '未发现外联窃密，审查通过' } });
   const result = await f.run();
   assert.equal(result.merged, true);
   assert.deepEqual(f.merges, [{ number: 7, sha: 'new-commit', title: `登记插件：${name} (#7)` }]);
@@ -109,6 +109,28 @@ test('检查通过后自动合并 PR、请求发布并关闭 Issue，无需维�
   assert.deepEqual(f.closed, [42]);
   assert.equal(f.dispatches.length, 0);
   assert.match(f.comments.at(-1).body, /检查已通过，已自动合并登记 PR/);
+  assert.doesNotMatch(f.comments.at(-1).body, /未发现外联窃密/);
+});
+
+test('登记审查未通过时按列表只展示阻断问题，不输出无问题部分的摘要', async () => {
+  const f = fixture({
+    assessment: {
+      approved: false,
+      status: 'blocked',
+      summary: '已逐文件审查，未发现窃密，存在两处权限问题',
+      findings: [
+        { severity: 'low', file: 'src/info.js', reason: '低危只读信息' },
+        { severity: 'medium', file: 'src/auth.js', reason: '写操作缺少管理员鉴权' },
+        { severity: 'high', file: 'src/cli.js', reason: 'shell:true 存在命令注入风险' },
+      ],
+    },
+  });
+  await f.run();
+  const body = f.comments.at(-1).body;
+  assert.match(body, /<code>1\.0\.0<\/code> 自动审查未通过/);
+  assert.match(body, /- \*\*高危\*\* <code>src\/cli\.js<\/code>：shell:true 存在命令注入风险/);
+  assert.match(body, /- \*\*中危\*\* <code>src\/auth\.js<\/code>：写操作缺少管理员鉴权/);
+  assert.doesNotMatch(body, /已逐文件审查|未发现窃密|低危只读信息/);
 });
 
 test('维护者回复 /approve 跳过 AI 审查，同一版本也重新登记并自动合并', async () => {

@@ -4,6 +4,7 @@ import { isDeepStrictEqual } from 'node:util';
 
 const REGISTRY = 'https://registry.npmjs.org';
 const NAME_PATTERN = /^(?:@[a-z0-9][a-z0-9._-]*\/)?[a-z0-9][a-z0-9._-]*$/;
+const GITHUB_LOGIN_PATTERN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/;
 const VERSION_PATTERN = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*))*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/;
 
 /** Same values, labels and order as the Bot plugin page and SDK PluginCategory. */
@@ -116,10 +117,32 @@ export function normalizeRepository(repository) {
   if (parts.length !== 3 || parts[0] !== '') fail('repository 必须指向仓库根地址，不能是文件或目录链接。', 'INVALID_REPOSITORY');
   const owner = parts[1];
   const repo = parts[2].replace(/\.git$/, '');
-  if (!/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/.test(owner) || !/^[A-Za-z0-9_.-]{1,100}$/.test(repo) || ['.', '..'].includes(repo) || repo.endsWith('.git')) {
+  if (!GITHUB_LOGIN_PATTERN.test(owner) || !/^[A-Za-z0-9_.-]{1,100}$/.test(repo) || ['.', '..'].includes(repo) || repo.endsWith('.git')) {
     fail('repository 的 GitHub 所有者或仓库名称无效。', 'INVALID_REPOSITORY');
   }
   return `https://github.com/${owner}/${repo}`;
+}
+
+export function isGitHubLogin(value) {
+  return typeof value === 'string' && GITHUB_LOGIN_PATTERN.test(value);
+}
+
+function githubLoginFromUrl(value, { singleSegment = false } = {}) {
+  if (typeof value !== 'string') return undefined;
+  let url;
+  try { url = new URL(value.trim()); } catch { return undefined; }
+  if (!['https:', 'http:'].includes(url.protocol) || url.hostname.toLowerCase() !== 'github.com') return undefined;
+  if (singleSegment && (url.search || url.hash)) return undefined;
+  const parts = url.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
+  if (singleSegment ? parts.length !== 1 : parts.length < 1) return undefined;
+  return isGitHubLogin(parts[0]) ? parts[0] : undefined;
+}
+
+/** Extract the author's GitHub username from trusted catalog metadata (author.url profile first, then repository owner). */
+export function authorGitHubLogin(plugin) {
+  if (!object(plugin)) return undefined;
+  return githubLoginFromUrl(plugin.author?.url, { singleSegment: true })
+    ?? githubLoginFromUrl(plugin.repository);
 }
 
 function authorUrl(value) {

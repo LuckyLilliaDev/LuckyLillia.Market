@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 import { isCategory, isImagePath, isImageSource, isPackageName, isVersion, PLUGIN_CATEGORIES, preserveImageBlanks, resolvePlugin } from './catalog.mjs';
 import { downloadTarFiles, reviewPackage } from './review.mjs';
 import { resolvePluginChangelogs } from './changelog.mjs';
-import { registrationBody, reviewSummary, runUrl } from './pr-description.mjs';
+import { registrationBody, reviewIssuesSection, reviewSummary, runUrl } from './pr-description.mjs';
 import { GitHub, literal, same, sortPlugins, saveReport } from './github.mjs';
 
 const REGISTRATION_MARKER = '<!-- market-registration -->';
@@ -156,17 +156,12 @@ export async function registerIssue({ github = new GitHub(), issue, checkVersion
     }
     if (!result.accepted) {
       const status = result.assessment.status === 'error' ? '自动审查未完成' : '自动审查未通过';
-      const checked = result.version ? `（版本 <code>${literal(result.version)}</code>）` : '';
-      const summary = reviewSummary(result.assessment);
+      const checked = result.version ? `<code>${literal(result.version)}</code> ` : '';
+      const issues = reviewIssuesSection(result.assessment);
       await comment([
-        `**${status}**${checked}，暂未收录到插件市场。`,
-        summary ? `> ${summary}` : null,
-        [
-          '**后续操作**',
-          '- **发布新版本到 npm 后**：直接在此 Issue 下回复评论，即可自动检查新版本。',
-          '- **重试当前版本**：编辑此 Issue 内容即可重新触发检查（维护者也可重跑工作流）。',
-          '- **维护者手动批准**：确认无误后，回复 <code>/approve</code> 可跳过 AI 审查，直接批准登记。',
-        ].join('\n'),
+        `${checked}${status}，暂时还没收录：`,
+        issues,
+        '发新版到 npm 后直接在这下面回一句就会自动重查；想重查当前版本可以编辑一下主楼内容。维护者确认没问题的话回复 <code>/approve</code> 可以直接放行。',
       ].filter(Boolean).join('\n\n'));
       return;
     }
@@ -199,6 +194,7 @@ export async function registerIssue({ github = new GitHub(), issue, checkVersion
       : await github.request('POST', '/pulls', { title: `登记插件：${name}`, head: branch, base, body, maintainer_can_modify: true });
     // Passed (by the review or a maintainer): merge at once, no maintainer needed
     const passed = approvedBy ? `维护者 ${literal(approvedBy)} 已手动批准` : '检查已通过';
+    const approvalNote = approvedBy ? `\n\n${reviewSummary(result.assessment)}` : '';
     let mergeError;
     try {
       await github.merge(pull.number, sha, `登记插件：${name} (#${pull.number})`);
@@ -209,14 +205,14 @@ export async function registerIssue({ github = new GitHub(), issue, checkVersion
       await github.deleteBranch(branch).catch(error => log(`[market/register] 删除分支 ${branch} 失败：${error.message}`));
       // The hourly scan publishes too, should this dispatch fail
       await github.dispatchPublish().catch(error => log(`[market/register] 请求发布失败，将由每小时任务发布：${error.message}`));
-      await comment(`${passed}，已自动合并登记 PR： <${pull.html_url}>\n\n<code>${literal(name)}</code> 首次版本 <code>${literal(result.version)}</code>，几分钟后出现在插件市场；之后的版本由每小时检查任务维护。\n\n${reviewSummary(result.assessment)}`);
+      await comment(`${passed}，已自动合并登记 PR： <${pull.html_url}>\n\n<code>${literal(name)}</code> 首次版本 <code>${literal(result.version)}</code>，几分钟后出现在插件市场；之后的版本由每小时检查任务维护。${approvalNote}`);
       await github.closeIssue(issue.number);
       return { number: pull.number, sha, merged: true };
     }
     log(`[market/register] Issue #${issue.number}: 自动合并 PR #${pull.number} 失败：${mergeError.message}`);
     // GITHUB_TOKEN-generated PRs do not trigger pull_request. Explicitly dispatch trusted validation.
     await github.dispatchValidation(pull.number);
-    await comment(`${passed}，已创建登记 PR： <${pull.html_url}>\n\n自动合并未成功（可能与其他登记同时修改了目录），等待维护者合并；维护者也可回复 <code>/approve</code> 重试。首次版本为 <code>${literal(result.version)}</code>。\n\n${reviewSummary(result.assessment)}`);
+    await comment(`${passed}，已创建登记 PR： <${pull.html_url}>\n\n自动合并未成功（可能与其他登记同时修改了目录），等待维护者合并；维护者也可回复 <code>/approve</code> 重试。首次版本为 <code>${literal(result.version)}</code>。${approvalNote}`);
     return { number: pull.number, sha, merged: false };
   } catch (error) {
     await save(`registration-${issue.number}`, { name, version, previousVersion, error: error.message, retryable: Boolean(error.retryable) });

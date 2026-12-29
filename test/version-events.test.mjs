@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { MarketError, checkRepository, fetchPackage, metadataToPlugin } from '../scripts/catalog.mjs';
+import { MarketError, authorGitHubLogin, checkRepository, fetchPackage, metadataToPlugin } from '../scripts/catalog.mjs';
 import { GitHub, stableKey } from '../scripts/github.mjs';
+import { versionIssueBody } from '../scripts/pr-description.mjs';
 import { scanEvent } from '../scripts/scan-versions.mjs';
 
 // The deployed Issue #5 and the catalog still name the published package
@@ -99,7 +100,7 @@ test('旧暂缓 Issue 的用户评论只检查对应插件的最新包，通过�
   assert.equal(f.issueReports.length, 0);
   assert.equal(f.comments.length, 1);
   assert.match(f.comments[0].body, /1\.0\.18.*已更新市场目录/);
-  assert.match(f.comments[0].body, /权限检查已修复/);
+  assert.doesNotMatch(f.comments[0].body, /权限检查已修复/);
   assert.ok(f.comments[0].body.includes('https://github.com/example/market/actions/runs/100/attempts/1'));
   assert.doesNotMatch(f.comments[0].body, /diagnostic-only|coverage-only|"findings"|"approved"/);
   assert.equal(f.reports[0].file, 'versions');
@@ -109,10 +110,15 @@ test('旧暂缓 Issue 的用户评论只检查对应插件的最新包，通过�
 });
 
 for (const status of ['blocked', 'error']) {
-  test(`${status} 结果保留旧版本，完整数据只写报告，评论可重试同一待审版本`, async () => {
+  test(`${status} 结果保留旧版本，Issue 仅按列表展示问题，完整数据只写报告，评论可重试同一待审版本`, async () => {
     const assessment = {
-      ...approved, approved: false, status, summary: '请修复权限检查。',
-      findings: [{ severity: 'high', file: 'private.js', reason: 'finding-only' }],
+      ...approved, approved: false, status, summary: '已审查全部文件，未发现凭据窃取；请修复权限检查。',
+      findings: status === 'blocked'
+        ? [
+            { severity: 'low', file: 'info.js', reason: 'low-noise-item' },
+            { severity: 'high', file: 'private.js', reason: '缺少管理员权限校验' },
+          ]
+        : [],
     };
     const f = fixture({ version: '1.0.17', assessment });
     const before = structuredClone(f.state.catalog);
@@ -121,10 +127,15 @@ for (const status of ['blocked', 'error']) {
     assert.equal(f.commits.length, 0);
     assert.equal(f.issueReports[0].key, `${name}@1.0.17`);
     for (const body of [f.issueReports[0].body, f.comments[0].body]) {
-      assert.match(body, /请修复权限检查/);
-      assert.match(body, /1\.0\.17/);
+      assert.match(body, /^@author <code>1\.0\.17<\/code>/m);
+      if (status === 'blocked') {
+        assert.match(body, /\n- \*\*高危\*\* <code>private\.js<\/code>：缺少管理员权限校验/);
+        assert.doesNotMatch(body, /未发现凭据窃取|low-noise-item/);
+      } else {
+        assert.match(body, /\n- .*请修复权限检查/);
+      }
       assert.ok(body.includes('actions/runs/100/attempts/1'));
-      assert.doesNotMatch(body, /finding-only|diagnostic-only|coverage-only|<pre>|"summary"/);
+      assert.doesNotMatch(body, /diagnostic-only|coverage-only|<pre>|"summary"/);
     }
     assert.deepEqual(f.reports[0].reports[0].assessment, assessment);
     const previousComment = structuredClone(f.comments[0]);
@@ -317,5 +328,54 @@ test('定时扫描检测到 npm unpublish/404 或 GitHub 仓库 404/私有 时�
     assert.equal(result.changed, false);
     assert.deepEqual(f.state.catalog.map(item => item.name), [name, '@author/other']);
     assert.equal(f.issueReports[0].title, `插件更新暂缓：${name}`);
+    assert.match(f.issueReports[0].body, /^@author /);
   }
+});
+
+test('更新暂缓 Issue 优先从目录条目的 GitHub 作者主页或仓库所有者提取用户名并 @ 作者，同时屏蔽正文中的任意提及', async () => {
+  assert.equal(
+    authorGitHubLogin({
+      author: { name: '简单么么熊', url: 'https://github.com/1023286457/' },
+      repository: 'https://github.com/SomeOrg/lucky-lillia-plugin-qq-channel',
+    }),
+    '1023286457',
+  );
+  assert.equal(
+    authorGitHubLogin({
+      author: { name: '展示名', url: 'https://example.com/profile' },
+      repository: 'https://github.com/UnsplashZ/llbot-plugin-subx',
+    }),
+    'UnsplashZ',
+  );
+  assert.equal(
+    authorGitHubLogin({
+      author: { name: 'Test', url: 'https://github.com/owner/repo' },
+      repository: 'https://github.com/fallback-owner/plugin',
+    }),
+    'fallback-owner',
+  );
+  assert.equal(authorGitHubLogin({ author: { name: 'validname' } }), undefined);
+
+  const safeBody = versionIssueBody({
+    name, version: '1.0.17', authorGithub: 'bad login!',
+    assessment: { approved: false, status: 'blocked', summary: '不要触发 @everyone' },
+  });
+  assert.doesNotMatch(safeBody, /@bad|@everyone/);
+  assert.match(safeBody, /&#64;everyone/);
+
+  const catalogPlugin = {
+    ...resolvedAt('1.0.16').plugin,
+    author: { name: '简单么么熊', url: 'https://github.com/1023286457' },
+    repository: 'https://github.com/SomeOrg/example',
+  };
+  const f = fixture({
+    catalog: [catalogPlugin],
+    version: '1.0.17',
+    assessment: { approved: false, status: 'blocked', summary: '存在中危问题 @victim' },
+  });
+  await f.run({ env: { GITHUB_EVENT_NAME: 'schedule' } });
+  assert.equal(f.issueReports.length, 1);
+  assert.match(f.issueReports[0].body, /^@1023286457 <code>1\.0\.17<\/code>/);
+  assert.match(f.issueReports[0].body, /&#64;victim/);
+  assert.doesNotMatch(f.issueReports[0].body, /@victim/);
 });

@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
-import { isPackageName, isVersion, preserveImageBlanks, resolvePlugin } from './catalog.mjs';
+import { authorGitHubLogin, isPackageName, isVersion, preserveImageBlanks, resolvePlugin } from './catalog.mjs';
 import { downloadTarFiles, reviewPackage } from './review.mjs';
 import { mergeVersionEntries, resolvePluginChangelogs, sortChangelogs } from './changelog.mjs';
 import { GitHub, output, same, saveReport, stableKey } from './github.mjs';
@@ -42,12 +42,13 @@ export async function scanCatalog(catalog, { resolve = resolvePlugin, review = r
     // Maintainer-pinned GitHub releases are updated manually, never replaced by npm latest.
     if (plugin.github) continue;
     let version;
+    const authorGithub = authorGitHubLogin(plugin);
     try {
       const resolved = await resolve(plugin.name);
       version = resolved.version;
       if (version === plugin.version) continue;
       const assessment = await review(resolved.manifest);
-      reports.push({ name: plugin.name, previous: plugin.version, version, assessment });
+      reports.push({ name: plugin.name, previous: plugin.version, version, assessment, ...(authorGithub ? { authorGithub } : {}) });
       if (assessment.approved) {
         const changelog = changelogFn
           ? await changelogFn({
@@ -72,6 +73,7 @@ export async function scanCatalog(catalog, { resolve = resolvePlugin, review = r
           name: plugin.name,
           previous: plugin.version,
           assessment: { approved: false, status: 'removed', code: error.code, summary: error.message, retryable: false },
+          ...(authorGithub ? { authorGithub } : {}),
         });
         updates.push({
           name: plugin.name,
@@ -82,7 +84,12 @@ export async function scanCatalog(catalog, { resolve = resolvePlugin, review = r
           reason: error.message,
         });
       } else {
-        reports.push({ name: plugin.name, version, assessment: { approved: false, status: 'error', summary: error.message, retryable: Boolean(error.retryable) } });
+        reports.push({
+          name: plugin.name,
+          version,
+          assessment: { approved: false, status: 'error', summary: error.message, retryable: Boolean(error.retryable) },
+          ...(authorGithub ? { authorGithub } : {}),
+        });
       }
     }
   }
