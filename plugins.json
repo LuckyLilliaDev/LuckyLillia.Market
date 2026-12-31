@@ -359,7 +359,7 @@
   },
   {
     "name": "llbot-plugin-qq-channel",
-    "version": "0.1.2",
+    "version": "0.1.3",
     "category": "tool",
     "title": "腾讯频道",
     "description": "通过 Token 或官方 CLI 扫码授权管理腾讯频道：频道搜索/手动添加、发帖、评论、点赞、删帖、成员禁言/踢人、多版块绑定、操作记录和 LLM 工具。",
