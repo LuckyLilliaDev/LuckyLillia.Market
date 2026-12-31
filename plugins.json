@@ -149,12 +149,12 @@
   },
   {
     "github": {
-      "tag": "v1.3.2",
-      "asset": "luckylillia-dev-plugin-nt-protocol-1.3.2.tgz",
-      "integrity": "sha512-VpwkBH5d6XdPFLoPCsupmjWTy377l8EhMBKdFt05CGltWeFmu4C+rW/CGdsnsj0fVIC+gjiieyIqRROWBYobHQ=="
+      "tag": "v1.4.1",
+      "asset": "luckylillia-dev-plugin-nt-protocol-1.4.1.tgz",
+      "integrity": "sha512-PaU+3DXg5cZD8rBW6nai2YQZll96BAJ/RWuSQch3PIFgpoGS2iU8Jwrjp93F0rlO0eYuUndWPBNC0NEDI96fLA=="
     },
     "name": "@luckylillia-dev/plugin-nt-protocol",
-    "version": "1.3.2",
+    "version": "1.4.1",
     "category": "protocol",
     "title": "NTQQ 协议",
     "description": "扫码、快速登录或桥接官方 QQ 客户端，为 OneBot、Milky、Satori 和 WebQQ 提供 NTQQ 账号服务",
@@ -179,7 +179,7 @@
   },
   {
     "name": "@luckylillia-dev/plugin-onebot11",
-    "version": "1.3.2",
+    "version": "1.4.0",
     "category": "adapter",
     "title": "OneBot 11",
     "description": "通过 NTQQ 提供 OneBot 11 HTTP、正向和反向 WebSocket、HTTP POST 上报。",
