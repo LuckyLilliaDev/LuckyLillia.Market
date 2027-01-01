@@ -373,6 +373,18 @@
     "icon": "assets/icon.svg"
   },
   {
+    "name": "@luckylillia-dev/plugin-wechat-ilink-protocol",
+    "version": "0.1.0",
+    "category": "protocol",
+    "title": "微信 ClawBot",
+    "description": "微信官方个人 AI Bot（iLink / ClawBot）协议，支持扫码登录与长轮询收发个人微信私聊文本、图片、语音、视频和文件",
+    "author": {
+      "name": "LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-wechat-ilink-protocol",
+    "icon": "assets/icon.svg"
+  },
+  {
     "name": "llbot-plugin-qq-channel",
     "version": "0.1.3",
     "category": "tool",
