@@ -511,6 +511,13 @@
       "body": "v1.0.0"
     }
   ],
+  "@luckylillia-dev/plugin-status-card": [
+    {
+      "version": "1.0.0",
+      "date": "2027-01-01",
+      "body": "- 新增 `运行状态` / `/运行状态` 指令，本地绘制状态卡片，不依赖浏览器\n- 展示宿主机与 LLBot 进程的 CPU 和内存占用，系统资源图标按宿主机系统与常见 Linux 发行版自动切换\n- 展示 NTQQ 和 QQ 官方机器人的头像、昵称与消息计数，不显示 QQ 号与 AppID\n- 在 WebUI 中支持批量上传、弹窗管理背景图、开启随机背景与实时预览效果"
+    }
+  ],
   "@luckylillia-dev/plugin-stickers": [
     {
       "version": "1.2.2",

@@ -274,6 +274,21 @@
     "icon": "assets/icon.png"
   },
   {
+    "name": "@luckylillia-dev/plugin-status-card",
+    "version": "1.0.0",
+    "category": "tool",
+    "title": "状态卡片",
+    "description": "发 运行状态 或 /运行状态 查看宿主机与机器人运行状态卡片，支持上传背景图和随机背景。",
+    "author": {
+      "name": "LuckyLilliaDev"
+    },
+    "repository": "https://github.com/LuckyLilliaDev/lucky-lillia-plugin-status-card",
+    "icon": "assets/icon.svg",
+    "screenshots": [
+      "assets/preview.png"
+    ]
+  },
+  {
     "name": "@luckylillia-dev/plugin-stickers",
     "version": "1.2.2",
     "category": "chat",
